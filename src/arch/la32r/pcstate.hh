@@ -26,20 +26,20 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_PCSTATE_HH__
-#define __ARCH_MIPS_PCSTATE_HH__
+#ifndef __ARCH_LA32R_PCSTATE_HH__
+#define __ARCH_LA32R_PCSTATE_HH__
 
 #include "arch/generic/pcstate.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 typedef GenericISA::DelaySlotPCState<4> PCState;
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_PCSTATE_HH__
+#endif // __ARCH_LA32R_PCSTATE_HH__

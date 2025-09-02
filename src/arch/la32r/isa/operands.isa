@@ -53,6 +53,9 @@ def operands {{
     'Rs': IntReg('uw', 'RS', 'IsInteger', 2),
     'Rt': IntReg('uw', 'RT', 'IsInteger', 3),
 
+    'Rj': IntReg('uw', 'RJ', 'IsInteger', 2),
+    'Rk': IntReg('uw', 'RK', 'IsInteger', 3),
+
     #Immediate Value operand
     'IntImm': IntReg('uw', 'INTIMM', 'IsInteger', 3),
 

@@ -866,7 +866,7 @@ class ISAParser(Grammar):
 
     # Integer literal
     def t_INTLIT(self, t):
-        r"-?(0x[\da-fA-F]+)|\d+"
+        r"-?(0x[\da-fA-F]+|0b[01]+)|\d+"
         try:
             t.value = int(t.value, 0)
         except ValueError:

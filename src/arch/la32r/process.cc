@@ -26,10 +26,10 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/process.hh"
+#include "arch/la32r/process.hh"
 
-#include "arch/mips/page_size.hh"
-#include "arch/mips/regs/int.hh"
+#include "arch/la32r/page_size.hh"
+#include "arch/la32r/regs/int.hh"
 #include "base/loader/elf_object.hh"
 #include "base/loader/object_file.hh"
 #include "base/logging.hh"
@@ -47,9 +47,9 @@
 namespace gem5
 {
 
-using namespace MipsISA;
+using namespace La32rISA;
 
-MipsProcess::MipsProcess(const ProcessParams &params,
+La32rProcess::La32rProcess(const ProcessParams &params,
                          loader::ObjectFile *objFile)
     : Process(params,
               new EmulationPageTable(params.name, params.pid, PageBytes),
@@ -78,7 +78,7 @@ MipsProcess::MipsProcess(const ProcessParams &params,
 }
 
 void
-MipsProcess::initState()
+La32rProcess::initState()
 {
     Process::initState();
 
@@ -87,7 +87,7 @@ MipsProcess::initState()
 
 template<class IntType>
 void
-MipsProcess::argsInit(int pageSize)
+La32rProcess::argsInit(int pageSize)
 {
     int intSize = sizeof(IntType);
 
@@ -97,7 +97,7 @@ MipsProcess::argsInit(int pageSize)
     if (elfObject)
     {
         // Set the system page size
-        auxv.emplace_back(gem5::auxv::Pagesz, MipsISA::PageBytes);
+        auxv.emplace_back(gem5::auxv::Pagesz, La32rISA::PageBytes);
         // Set the frequency at which time() increments
         auxv.emplace_back(gem5::auxv::Clktck, 100);
         // For statically linked executables, this is the virtual

@@ -34,16 +34,16 @@
 //Outputs to decoder.hh
 output header {{
 
-    using namespace MipsISA;
+    using namespace La32rISA;
 
     /**
      * Base class for all MIPS static instructions.
      */
-    class MipsStaticInst : public StaticInst
+    class La32rStaticInst : public StaticInst
     {
       protected:
         // Constructor
-        MipsStaticInst(const char *mnem, MachInst _machInst, OpClass __opClass)
+        La32rStaticInst(const char *mnem, MachInst _machInst, OpClass __opClass)
             : StaticInst(mnem, __opClass), machInst(_machInst)
         {
         }
@@ -99,7 +99,7 @@ output header {{
 output decoder {{
 
     void
-    MipsStaticInst::printReg(std::ostream &os, RegId reg) const
+    La32rStaticInst::printReg(std::ostream &os, RegId reg) const
     {
         if (reg.is(IntRegClass)) {
             ccprintf(os, "r%d", reg.index());
@@ -109,7 +109,7 @@ output decoder {{
     }
 
     std::string
-    MipsStaticInst::generateDisassembly(
+    La32rStaticInst::generateDisassembly(
             Addr pc, const loader::SymbolTable *symtab) const
     {
         std::stringstream ss;

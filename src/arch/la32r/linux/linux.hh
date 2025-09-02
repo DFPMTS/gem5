@@ -37,8 +37,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_LINUX_LINUX_HH__
-#define __ARCH_MIPS_LINUX_LINUX_HH__
+#ifndef __ARCH_LA32R_LINUX_LINUX_HH__
+#define __ARCH_LA32R_LINUX_LINUX_HH__
 
 #include <map>
 
@@ -48,7 +48,7 @@
 namespace gem5
 {
 
-class MipsLinux : public Linux, public OpenFlagTable<MipsLinux>
+class La32rLinux : public Linux, public OpenFlagTable<La32rLinux>
 {
   public:
 

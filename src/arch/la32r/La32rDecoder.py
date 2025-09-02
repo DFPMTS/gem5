@@ -1,4 +1,4 @@
-# Copyright 2020 Google Inc.
+# Copyright 2021 Google, Inc.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -23,25 +23,10 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-from m5.objects.Workload import SEWorkload
-from m5.params import *
+from m5.objects.InstDecoder import InstDecoder
 
 
-class MipsSEWorkload(SEWorkload):
-    type = "MipsSEWorkload"
-    cxx_header = "arch/mips/se_workload.hh"
-    cxx_class = "gem5::MipsISA::SEWorkload"
-    abstract = True
-
-
-class MipsEmuLinux(MipsSEWorkload):
-    type = "MipsEmuLinux"
-    cxx_header = "arch/mips/linux/se_workload.hh"
-    cxx_class = "gem5::MipsISA::EmuLinux"
-
-    @classmethod
-    def _is_compatible_with(cls, obj):
-        return obj.get_arch() == "mips" and obj.get_op_sys() in (
-            "linux",
-            "unknown",
-        )
+class La32rDecoder(InstDecoder):
+    type = "La32rDecoder"
+    cxx_class = "gem5::La32rISA::Decoder"
+    cxx_header = "arch/la32r/decoder.hh"

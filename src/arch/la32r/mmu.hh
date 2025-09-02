@@ -35,22 +35,22 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_MMU_HH__
-#define __ARCH_MIPS_MMU_HH__
+#ifndef __ARCH_LA32R_MMU_HH__
+#define __ARCH_LA32R_MMU_HH__
 
 #include "arch/generic/mmu.hh"
-#include "arch/mips/page_size.hh"
-#include "params/MipsMMU.hh"
+#include "arch/la32r/page_size.hh"
+#include "params/La32rMMU.hh"
 
 namespace gem5
 {
 
-namespace MipsISA {
+namespace La32rISA {
 
 class MMU : public BaseMMU
 {
   public:
-    MMU(const MipsMMUParams &p)
+    MMU(const La32rMMUParams &p)
       : BaseMMU(p)
     {}
 
@@ -63,7 +63,7 @@ class MMU : public BaseMMU
     }
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_MMU_HH__
+#endif // __ARCH_LA32R_MMU_HH__

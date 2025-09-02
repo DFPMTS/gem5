@@ -26,10 +26,10 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_DSP_HH__
-#define __ARCH_MIPS_DSP_HH__
+#ifndef __ARCH_LA32R_DSP_HH__
+#define __ARCH_LA32R_DSP_HH__
 
-#include "arch/mips/types.hh"
+#include "arch/la32r/types.hh"
 #include "base/logging.hh"
 #include "base/types.hh"
 
@@ -38,7 +38,7 @@ namespace gem5
 
 class ThreadContext;
 
-namespace MipsISA {
+namespace La32rISA {
 
 // SIMD formats
 enum
@@ -202,7 +202,7 @@ void simdUnpack(int32_t reg, uint64_t *values_ptr, int32_t fmt, int32_t sign);
 void writeDSPControl(uint32_t *dspctl, uint32_t value, uint32_t mask);
 uint32_t readDSPControl(uint32_t *dspctl, uint32_t mask);
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_DSP_HH__
+#endif // __ARCH_LA32R_DSP_HH__

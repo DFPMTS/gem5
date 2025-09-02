@@ -25,12 +25,12 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/se_workload.hh"
+#include "arch/la32r/se_workload.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 const std::vector<RegId> SEWorkload::SyscallABI::ArgumentRegs = {
@@ -38,5 +38,5 @@ const std::vector<RegId> SEWorkload::SyscallABI::ArgumentRegs = {
     int_reg::A3, int_reg::T0, int_reg::T1
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5

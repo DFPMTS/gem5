@@ -27,29 +27,29 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/tlb.hh"
+#include "arch/la32r/tlb.hh"
 
 #include <string>
 #include <vector>
 
-#include "arch/mips/faults.hh"
-#include "arch/mips/pagetable.hh"
-#include "arch/mips/pra_constants.hh"
-#include "arch/mips/utility.hh"
+#include "arch/la32r/faults.hh"
+#include "arch/la32r/pagetable.hh"
+#include "arch/la32r/pra_constants.hh"
+#include "arch/la32r/utility.hh"
 #include "base/inifile.hh"
 #include "base/str.hh"
 #include "base/trace.hh"
 #include "cpu/thread_context.hh"
-#include "debug/MipsPRA.hh"
+#include "debug/La32rPRA.hh"
 #include "debug/TLB.hh"
 #include "mem/page_table.hh"
-#include "params/MipsTLB.hh"
+#include "params/La32rTLB.hh"
 #include "sim/process.hh"
 
 namespace gem5
 {
 
-using namespace MipsISA;
+using namespace La32rISA;
 
 ///////////////////////////////////////////////////////////////////////
 //
@@ -69,7 +69,7 @@ TLB::~TLB()
 }
 
 // look up an entry in the TLB
-MipsISA::PTE *
+La32rISA::PTE *
 TLB::lookup(Addr vpn, uint8_t asn) const
 {
     // assume not found...
@@ -99,7 +99,7 @@ TLB::lookup(Addr vpn, uint8_t asn) const
     return retval;
 }
 
-MipsISA::PTE*
+La32rISA::PTE*
 TLB::getEntry(unsigned Index) const
 {
     // Make sure that Index is valid
@@ -131,7 +131,7 @@ TLB::probeEntry(Addr vpn, uint8_t asn) const
             ++i;
         }
     }
-    DPRINTF(MipsPRA,"VPN: %x, asid: %d, Result of TLBP: %d\n",vpn,asn,Ind);
+    DPRINTF(La32rPRA,"VPN: %x, asid: %d, Result of TLBP: %d\n",vpn,asn,Ind);
     return Ind;
 }
 
@@ -222,8 +222,10 @@ Fault
 TLB::translateAtomic(const RequestPtr &req, ThreadContext *tc,
                      BaseMMU::Mode mode)
 {
-    panic_if(FullSystem, "translateAtomic not implemented in full system.");
-    return tc->getProcessPtr()->pTable->translate(req);
+    // panic_if(FullSystem, "translateAtomic not implemented in full system.");
+    // return tc->getProcessPtr()->pTable->translate(req);
+    req->setPaddr(req->getVaddr());
+    return NoFault;
 }
 
 void
@@ -250,7 +252,7 @@ TLB::finalizePhysical(const RequestPtr &req,
 }
 
 
-MipsISA::PTE &
+La32rISA::PTE &
 TLB::index(bool advance)
 {
     PTE *pte = &table[nlu];

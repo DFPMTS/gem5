@@ -119,3 +119,40 @@ def bitfield MT_H     <4:4>;
 
 //Cache Ops
 def bitfield CACHE_OP <20:16>;
+
+// * Regs
+def bitfield RD <4:0>;
+def bitfield RJ <9:5>;
+def bitfield RK <14:10>;
+
+// * Imms
+def bitfield UI5 <14:10>;
+def bitfield UI12 <21:10>;
+def bitfield SI12 <21:10>;
+def bitfield SI14 <23:10>;
+def bitfield SI20 <24:5>;
+def bitfield OFFS_15_0 <25:10>;
+def bitfield OFFS_20_16 <4:0>;
+def bitfield OFFS_25_16 <9:0>;
+def bitfield CSR_INDEX <23:10>;
+
+// * la32r_2r
+def bitfield LA32R_2R_OPCODE <31:10>;
+
+// * la32r_3r
+def bitfield LA32R_3R_OPCODE <31:15>;
+
+// * la32r_2r_i12
+def bitfield LA32R_2R_I12_OPCODE <31:22>;
+
+// * la32r_2r_i14
+def bitfield LA32R_2R_I14_OPCODE <31:24>;
+
+// * la32r_1r_i20
+def bitfield LA32R_1R_I20_OPCODE <31:25>;
+
+// * la32r_2r_i16
+def bitfield LA32R_2R_I16_OPCODE <31:26>;
+
+// * la32r_i26
+def bitfield LA32R_I26_OPCODE <31:26>;

@@ -35,7 +35,7 @@ output header {{
     /**
      * Static instruction class for no-ops.  This is a leaf class.
      */
-    class Nop : public MipsStaticInst
+    class Nop : public La32rStaticInst
     {
         /// Disassembly of original instruction.
         const std::string originalDisassembly;
@@ -43,7 +43,7 @@ output header {{
       public:
         /// Constructor
         Nop(const std::string _originalDisassembly, MachInst _machInst)
-            : MipsStaticInst("nop", _machInst, No_OpClass),
+            : La32rStaticInst("nop", _machInst, No_OpClass),
               originalDisassembly(_originalDisassembly)
         {
             flags[IsNop] = true;
@@ -68,11 +68,11 @@ output decoder {{
     /// Helper function for decoding nops.  Substitute Nop object
     /// for original inst passed in as arg (and delete latter).
     inline
-    MipsStaticInst *
-    makeNop(MipsStaticInst *inst)
+    La32rStaticInst *
+    makeNop(La32rStaticInst *inst)
     {
         std::string nop_str = "(" + inst->disassemble(0) + ")";
-        MipsStaticInst *nop = new Nop(nop_str, inst->machInst);
+        La32rStaticInst *nop = new Nop(nop_str, inst->machInst);
         delete inst;
         return nop;
     }
@@ -90,7 +90,7 @@ output exec {{
 // RD == 0 to detect nops
 def template RegNopCheckDecode {{
  {
-     MipsStaticInst *i = new %(class_name)s(machInst);
+     La32rStaticInst *i = new %(class_name)s(machInst);
      //if (RD == 0) {
          //i = makeNop(i);
          //}
@@ -100,7 +100,7 @@ def template RegNopCheckDecode {{
 
 def template OperateNopCheckDecode {{
  {
-     MipsStaticInst *i = new %(class_name)s(machInst);
+     La32rStaticInst *i = new %(class_name)s(machInst);
      //if (RD == 0) {
      // i = makeNop(i);
      //}
@@ -112,7 +112,7 @@ def template OperateNopCheckDecode {{
 // Rt == 0 to detect nops
 def template ImmNopCheckDecode {{
  {
-     MipsStaticInst *i = new %(class_name)s(machInst);
+     La32rStaticInst *i = new %(class_name)s(machInst);
      //if (RT == 0) {
      // i = makeNop(i);
      // }
@@ -123,7 +123,7 @@ def template ImmNopCheckDecode {{
 
 // Like BasicOperate format, but generates NOP if RC/FC == 31
 def format BasicOperateWithNopCheck(code, *opt_args) {{
-    iop = InstObjParams(name, Name, 'MipsStaticInst', code,
+    iop = InstObjParams(name, Name, 'La32rStaticInst', code,
                         opt_args)
     header_output = BasicDeclare.subst(iop)
     decoder_output = BasicConstructor.subst(iop)

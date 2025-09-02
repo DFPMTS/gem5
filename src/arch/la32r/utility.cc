@@ -26,13 +26,13 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/utility.hh"
+#include "arch/la32r/utility.hh"
 
 #include <cmath>
 
-#include "arch/mips/regs/float.hh"
-#include "arch/mips/regs/int.hh"
-#include "arch/mips/regs/misc.hh"
+#include "arch/la32r/regs/float.hh"
+#include "arch/la32r/regs/int.hh"
+#include "arch/la32r/regs/misc.hh"
 #include "base/bitfield.hh"
 #include "base/logging.hh"
 #include "cpu/static_inst.hh"
@@ -42,9 +42,9 @@
 namespace gem5
 {
 
-using namespace MipsISA;
+using namespace La32rISA;
 
-namespace MipsISA {
+namespace La32rISA {
 
 uint64_t
 fpConvert(ConvertType cvt_type, double fp_val)
@@ -209,5 +209,5 @@ isSnan(void *val_ptr, int size)
     }
 }
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5

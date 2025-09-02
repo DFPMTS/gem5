@@ -26,10 +26,10 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_LINUX_THREAD_INFO_H__
-#define __ARCH_MIPS_LINUX_THREAD_INFO_H__
+#ifndef __ARCH_LA32R_LINUX_THREAD_INFO_H__
+#define __ARCH_LA32R_LINUX_THREAD_INFO_H__
 
-#include "arch/mips/linux/hwrpb.hh"
+#include "arch/la32r/linux/hwrpb.hh"
 
 namespace gem5
 {
@@ -44,4 +44,4 @@ namespace linux
 } // namespace linux
 } // namespace gem5
 
-#endif // __ARCH_MIPS_LINUX_THREAD_INFO_H__
+#endif // __ARCH_LA32R_LINUX_THREAD_INFO_H__

@@ -27,14 +27,14 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/pagetable.hh"
+#include "arch/la32r/pagetable.hh"
 
 #include "sim/serialize.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 void
@@ -75,5 +75,5 @@ PTE::unserialize(CheckpointIn &cp)
     UNSERIALIZE_SCALAR(OffsetMask);
 }
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5

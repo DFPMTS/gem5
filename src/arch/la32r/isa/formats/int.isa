@@ -35,10 +35,10 @@ output header {{
     /**
      * Base class for integer operations.
      */
-    class IntOp : public MipsStaticInst
+    class IntOp : public La32rStaticInst
     {
       protected:
-        using MipsStaticInst::MipsStaticInst;
+        using La32rStaticInst::La32rStaticInst;
 
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
@@ -81,16 +81,27 @@ output header {{
                 Addr pc, const loader::SymbolTable *symtab) const override;
     };
 
-    class IntImmOp : public MipsStaticInst
+    class IntImmOp : public La32rStaticInst
     {
       protected:
         int16_t imm;
         int32_t sextImm;
         uint32_t zextImm;
+        uint32_t ui5;
+        int32_t si12;
+        uint32_t csr_index;
+        int32_t si20;
+        int32_t si14;
+        int32_t offs16;
+        int32_t offs26;
 
         IntImmOp(const char *mnem, MachInst _machInst, OpClass __opClass) :
-            MipsStaticInst(mnem, _machInst, __opClass), imm(INTIMM),
-            sextImm(INTIMM), zextImm(0x0000FFFF & INTIMM)
+            La32rStaticInst(mnem, _machInst, __opClass), imm(INTIMM),
+            sextImm(INTIMM), zextImm(0x0000FFFF & INTIMM),
+            ui5(UI5), si12(sext<12>(SI12)), csr_index(CSR_INDEX),
+            si20(sext<20>(SI20)), si14(sext<14>(SI14)), 
+            offs16(sext<16>(OFFS_15_0)),
+            offs26(sext<26>(OFFS_15_0 | (OFFS_25_16 << 16)))
         {
             // If Bit 15 is 1 then sign extend.
             int32_t temp = sextImm & 0x00008000;

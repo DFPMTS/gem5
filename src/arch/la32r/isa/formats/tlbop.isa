@@ -35,10 +35,10 @@ output header {{
     /**
      * Base class for integer operations.
      */
-    class TlbOp : public MipsStaticInst
+    class TlbOp : public La32rStaticInst
     {
       protected:
-        using MipsStaticInst::MipsStaticInst;
+        using La32rStaticInst::La32rStaticInst;
 
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
@@ -70,7 +70,7 @@ def template TlbOpExecute {{
 def format TlbOp(code, *opt_flags) {{
     orig_code = code
     cblk = code
-    iop = InstObjParams(name, Name, 'MipsStaticInst', cblk, opt_flags)
+    iop = InstObjParams(name, Name, 'La32rStaticInst', cblk, opt_flags)
     header_output = BasicDeclare.subst(iop)
     decoder_output = BasicConstructor.subst(iop)
     decode_block = BasicDecodeWithMnemonic.subst(iop)

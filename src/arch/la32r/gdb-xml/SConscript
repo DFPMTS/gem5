@@ -29,7 +29,7 @@
 
 Import('*')
 
-if not env['CONF']['USE_MIPS_ISA']:
+if not env['CONF']['USE_LA32R_ISA']:
     Return()
 
-GdbXml('mips.xml', 'gdb_xml_mips', tags=['mips isa'])
+GdbXml('la32r.xml', 'gdb_xml_la32r', tags=['la32r isa'])

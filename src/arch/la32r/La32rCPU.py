@@ -28,34 +28,34 @@ from m5.objects.BaseMinorCPU import BaseMinorCPU
 from m5.objects.BaseNonCachingSimpleCPU import BaseNonCachingSimpleCPU
 from m5.objects.BaseO3CPU import BaseO3CPU
 from m5.objects.BaseTimingSimpleCPU import BaseTimingSimpleCPU
-from m5.objects.MipsDecoder import MipsDecoder
-from m5.objects.MipsInterrupts import MipsInterrupts
-from m5.objects.MipsISA import MipsISA
-from m5.objects.MipsMMU import MipsMMU
+from m5.objects.La32rDecoder import La32rDecoder
+from m5.objects.La32rInterrupts import La32rInterrupts
+from m5.objects.La32rISA import La32rISA
+from m5.objects.La32rMMU import La32rMMU
 
 
-class MipsCPU:
-    ArchDecoder = MipsDecoder
-    ArchMMU = MipsMMU
-    ArchInterrupts = MipsInterrupts
-    ArchISA = MipsISA
+class La32rCPU:
+    ArchDecoder = La32rDecoder
+    ArchMMU = La32rMMU
+    ArchInterrupts = La32rInterrupts
+    ArchISA = La32rISA
 
 
-class MipsAtomicSimpleCPU(BaseAtomicSimpleCPU, MipsCPU):
-    mmu = MipsMMU()
+class La32rAtomicSimpleCPU(BaseAtomicSimpleCPU, La32rCPU):
+    mmu = La32rMMU()
 
 
-class MipsNonCachingSimpleCPU(BaseNonCachingSimpleCPU, MipsCPU):
-    mmu = MipsMMU()
+class La32rNonCachingSimpleCPU(BaseNonCachingSimpleCPU, La32rCPU):
+    mmu = La32rMMU()
 
 
-class MipsTimingSimpleCPU(BaseTimingSimpleCPU, MipsCPU):
-    mmu = MipsMMU()
+class La32rTimingSimpleCPU(BaseTimingSimpleCPU, La32rCPU):
+    mmu = La32rMMU()
 
 
-class MipsO3CPU(BaseO3CPU, MipsCPU):
-    mmu = MipsMMU()
+class La32rO3CPU(BaseO3CPU, La32rCPU):
+    mmu = La32rMMU()
 
 
-class MipsMinorCPU(BaseMinorCPU, MipsCPU):
-    mmu = MipsMMU()
+class La32rMinorCPU(BaseMinorCPU, La32rCPU):
+    mmu = La32rMMU()

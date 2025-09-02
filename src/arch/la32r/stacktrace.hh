@@ -26,15 +26,15 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_STACKTRACE_HH__
-#define __ARCH_MIPS_STACKTRACE_HH__
+#ifndef __ARCH_LA32R_STACKTRACE_HH__
+#define __ARCH_LA32R_STACKTRACE_HH__
 
 #include "cpu/profile.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 class StackTrace : public BaseStackTrace
@@ -43,7 +43,7 @@ class StackTrace : public BaseStackTrace
     void trace(ThreadContext *tc, bool is_call) override {};
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_STACKTRACE_HH__
+#endif // __ARCH_LA32R_STACKTRACE_HH__

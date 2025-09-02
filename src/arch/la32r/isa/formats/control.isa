@@ -33,28 +33,28 @@
 
 //Outputs to decoder.hh
 output header {{
-    class CP0Control : public MipsStaticInst
+    class CP0Control : public La32rStaticInst
     {
       protected:
-        using MipsStaticInst::MipsStaticInst;
+        using La32rStaticInst::La32rStaticInst;
 
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
     };
-    class CP0TLB : public MipsStaticInst
+    class CP0TLB : public La32rStaticInst
     {
       protected:
-        using MipsStaticInst::MipsStaticInst;
+        using La32rStaticInst::La32rStaticInst;
 
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
     };
 
 
-    class CP1Control : public MipsStaticInst
+    class CP1Control : public La32rStaticInst
     {
       protected:
-        using MipsStaticInst::MipsStaticInst;
+        using La32rStaticInst::La32rStaticInst;
 
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;

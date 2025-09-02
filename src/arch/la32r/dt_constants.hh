@@ -26,16 +26,16 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_DT_CONSTANTS_HH__
-#define __ARCH_MIPS_DT_CONSTANTS_HH__
+#ifndef __ARCH_LA32R_DT_CONSTANTS_HH__
+#define __ARCH_LA32R_DT_CONSTANTS_HH__
 
-#include "arch/mips/types.hh"
+#include "arch/la32r/types.hh"
 #include "base/bitunion.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 BitUnion32(DebugReg)
@@ -133,7 +133,7 @@ BitUnion32(Debug2Reg)
     Bitfield<0> paco;
 EndBitUnion(Debug2Reg)
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

@@ -1,7 +1,4 @@
-# -*- mode:python -*-
-
-# Copyright (c) 2007 MIPS Technologies, Inc.
-# All rights reserved.
+# Copyright 2020 Google Inc.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -26,13 +23,25 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-from m5.objects.BaseTLB import BaseTLB
+from m5.objects.Workload import SEWorkload
 from m5.params import *
-from m5.SimObject import SimObject
 
 
-class MipsTLB(BaseTLB):
-    type = "MipsTLB"
-    cxx_class = "gem5::MipsISA::TLB"
-    cxx_header = "arch/mips/tlb.hh"
-    size = Param.Int(64, "TLB size")
+class La32rSEWorkload(SEWorkload):
+    type = "La32rSEWorkload"
+    cxx_header = "arch/la32r/se_workload.hh"
+    cxx_class = "gem5::La32rISA::SEWorkload"
+    abstract = True
+
+
+class La32rEmuLinux(La32rSEWorkload):
+    type = "La32rEmuLinux"
+    cxx_header = "arch/la32r/linux/se_workload.hh"
+    cxx_class = "gem5::La32rISA::EmuLinux"
+
+    @classmethod
+    def _is_compatible_with(cls, obj):
+        return obj.get_arch() == "la32r" and obj.get_op_sys() in (
+            "linux",
+            "unknown",
+        )

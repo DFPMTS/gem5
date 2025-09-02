@@ -26,16 +26,16 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_INTERRUPT_HH__
-#define __ARCH_MIPS_INTERRUPT_HH__
+#ifndef __ARCH_LA32R_INTERRUPT_HH__
+#define __ARCH_LA32R_INTERRUPT_HH__
 
 #include <string>
 
 #include "arch/generic/interrupts.hh"
-#include "arch/mips/faults.hh"
+#include "arch/la32r/faults.hh"
 #include "base/compiler.hh"
 #include "base/logging.hh"
-#include "params/MipsInterrupts.hh"
+#include "params/La32rInterrupts.hh"
 #include "sim/serialize.hh"
 
 namespace gem5
@@ -44,13 +44,13 @@ namespace gem5
 class BaseCPU;
 class Checkpoint;
 
-namespace MipsISA
+namespace La32rISA
 {
 
 class Interrupts : public BaseInterrupts
 {
   public:
-    using Params = MipsInterruptsParams;
+    using Params = La32rInterruptsParams;
 
     Interrupts(const Params &p) : BaseInterrupts(p) {}
 
@@ -100,17 +100,17 @@ class Interrupts : public BaseInterrupts
     void
     serialize(CheckpointOut &cp) const override
     {
-        fatal("Serialization of Interrupts Unimplemented for MIPS");
+        fatal("Serialization of Interrupts Unimplemented for LA32R");
     }
 
     void
     unserialize(CheckpointIn &cp) override
     {
-        fatal("Unserialization of Interrupts Unimplemented for MIPS");
+        fatal("Unserialization of Interrupts Unimplemented for LA32R");
     }
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

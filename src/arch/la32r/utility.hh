@@ -27,12 +27,13 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_UTILITY_HH__
-#define __ARCH_MIPS_UTILITY_HH__
+#ifndef __ARCH_LA32R_UTILITY_HH__
+#define __ARCH_LA32R_UTILITY_HH__
 
-#include "arch/mips/page_size.hh"
-#include "arch/mips/regs/misc.hh"
-#include "arch/mips/types.hh"
+#include <cstdint>
+#include "arch/la32r/page_size.hh"
+#include "arch/la32r/regs/misc.hh"
+#include "arch/la32r/types.hh"
 #include "base/logging.hh"
 #include "base/types.hh"
 #include "cpu/static_inst.hh"
@@ -43,7 +44,7 @@ namespace gem5
 
 class ThreadContext;
 
-namespace MipsISA {
+namespace La32rISA {
 
 ////////////////////////////////////////////////////////////////////////
 //
@@ -61,6 +62,46 @@ bool isNan(void *val_ptr, int size);
 bool isQnan(void *val_ptr, int size);
 bool isSnan(void *val_ptr, int size);
 
+inline uint32_t div_wu(uint32_t a, uint32_t b) 
+{
+    if (b == 0) {
+        return -1;
+    } else {
+        return a / b;
+    }
+}
+
+inline int32_t div_w(int32_t a, int32_t b) 
+{
+    if (b == 0) {
+        return -1;
+    } else if(a == INT32_MIN && b == -1) {
+        return INT32_MIN;
+    } else {
+        return a / b;
+    }
+}
+
+inline uint32_t mod_wu(uint32_t a, uint32_t b)
+{
+    if (b == 0) {
+        return -1;
+    } else {
+        return a % b;
+    }
+}
+
+inline int32_t mod_w(int32_t a, int32_t b)
+{
+    if (b == 0) {
+        return -1;
+    } else if(a == INT32_MIN && b == -1) {
+        return INT32_MIN;
+    } else {
+        return a % b;
+    }
+}
+
 ////////////////////////////////////////////////////////////////////////
 //
 //  Translation stuff
@@ -77,7 +118,7 @@ RoundPage(Addr addr)
     return (addr + PageBytes - 1) & ~(PageBytes - 1);
 }
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

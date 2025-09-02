@@ -26,7 +26,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/dsp.hh"
+#include "arch/la32r/dsp.hh"
 
 #include "base/bitfield.hh"
 #include "base/logging.hh"
@@ -36,10 +36,10 @@
 namespace gem5
 {
 
-using namespace MipsISA;
+using namespace La32rISA;
 
 int32_t
-MipsISA::bitrev(int32_t value)
+La32rISA::bitrev(int32_t value)
 {
     int32_t result = 0;
     int shift;
@@ -57,7 +57,7 @@ MipsISA::bitrev(int32_t value)
 }
 
 uint64_t
-MipsISA::dspSaturate(uint64_t value, int32_t fmt, int32_t sign,
+La32rISA::dspSaturate(uint64_t value, int32_t fmt, int32_t sign,
     uint32_t *overflow)
 {
     int64_t svalue = (int64_t)value;
@@ -87,7 +87,7 @@ MipsISA::dspSaturate(uint64_t value, int32_t fmt, int32_t sign,
 }
 
 uint64_t
-MipsISA::checkOverflow(uint64_t value, int32_t fmt, int32_t sign,
+La32rISA::checkOverflow(uint64_t value, int32_t fmt, int32_t sign,
     uint32_t *overflow)
 {
     int64_t svalue = (int64_t)value;
@@ -110,7 +110,7 @@ MipsISA::checkOverflow(uint64_t value, int32_t fmt, int32_t sign,
 }
 
 uint64_t
-MipsISA::signExtend(uint64_t value, int32_t fmt)
+La32rISA::signExtend(uint64_t value, int32_t fmt)
 {
     int32_t signpos = SIMD_NBITS[fmt];
     uint64_t sign = uint64_t(1) << (signpos - 1);
@@ -125,13 +125,13 @@ MipsISA::signExtend(uint64_t value, int32_t fmt)
 }
 
 uint64_t
-MipsISA::addHalfLsb(uint64_t value, int32_t lsbpos)
+La32rISA::addHalfLsb(uint64_t value, int32_t lsbpos)
 {
     return value += 1ULL << (lsbpos - 1);
 }
 
 int32_t
-MipsISA::dspAbs(int32_t a, int32_t fmt, uint32_t *dspctl)
+La32rISA::dspAbs(int32_t a, int32_t fmt, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
     int32_t result;
@@ -162,7 +162,7 @@ MipsISA::dspAbs(int32_t a, int32_t fmt, uint32_t *dspctl)
 }
 
 int32_t
-MipsISA::dspAdd(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
+La32rISA::dspAdd(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
     int32_t sign, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -194,7 +194,7 @@ MipsISA::dspAdd(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
 }
 
 int32_t
-MipsISA::dspAddh(int32_t a, int32_t b, int32_t fmt, int32_t round,
+La32rISA::dspAddh(int32_t a, int32_t b, int32_t fmt, int32_t round,
     int32_t sign)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -218,7 +218,7 @@ MipsISA::dspAddh(int32_t a, int32_t b, int32_t fmt, int32_t round,
 }
 
 int32_t
-MipsISA::dspSub(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
+La32rISA::dspSub(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
     int32_t sign, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -249,7 +249,7 @@ MipsISA::dspSub(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
 }
 
 int32_t
-MipsISA::dspSubh(int32_t a, int32_t b, int32_t fmt, int32_t round,
+La32rISA::dspSubh(int32_t a, int32_t b, int32_t fmt, int32_t round,
     int32_t sign)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -274,7 +274,7 @@ MipsISA::dspSubh(int32_t a, int32_t b, int32_t fmt, int32_t round,
 }
 
 int32_t
-MipsISA::dspShll(int32_t a, uint32_t sa, int32_t fmt, int32_t saturate,
+La32rISA::dspShll(int32_t a, uint32_t sa, int32_t fmt, int32_t saturate,
     int32_t sign, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -303,7 +303,7 @@ MipsISA::dspShll(int32_t a, uint32_t sa, int32_t fmt, int32_t saturate,
 }
 
 int32_t
-MipsISA::dspShrl(int32_t a, uint32_t sa, int32_t fmt, int32_t sign)
+La32rISA::dspShrl(int32_t a, uint32_t sa, int32_t fmt, int32_t sign)
 {
     int nvals = SIMD_NVALS[fmt];
     int32_t result;
@@ -322,7 +322,7 @@ MipsISA::dspShrl(int32_t a, uint32_t sa, int32_t fmt, int32_t sign)
 }
 
 int32_t
-MipsISA::dspShra(int32_t a, uint32_t sa, int32_t fmt, int32_t round,
+La32rISA::dspShra(int32_t a, uint32_t sa, int32_t fmt, int32_t round,
     int32_t sign, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -346,7 +346,7 @@ MipsISA::dspShra(int32_t a, uint32_t sa, int32_t fmt, int32_t round,
 }
 
 int32_t
-MipsISA::dspMulq(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
+La32rISA::dspMulq(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
     int32_t round, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -387,7 +387,7 @@ MipsISA::dspMulq(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
 }
 
 int32_t
-MipsISA::dspMul(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
+La32rISA::dspMul(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
     uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -419,7 +419,7 @@ MipsISA::dspMul(int32_t a, int32_t b, int32_t fmt, int32_t saturate,
 }
 
 int32_t
-MipsISA::dspMuleu(int32_t a, int32_t b, int32_t mode, uint32_t *dspctl)
+La32rISA::dspMuleu(int32_t a, int32_t b, int32_t mode, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[SIMD_FMT_PH];
     int32_t result;
@@ -453,7 +453,7 @@ MipsISA::dspMuleu(int32_t a, int32_t b, int32_t mode, uint32_t *dspctl)
 }
 
 int32_t
-MipsISA::dspMuleq(int32_t a, int32_t b, int32_t mode, uint32_t *dspctl)
+La32rISA::dspMuleq(int32_t a, int32_t b, int32_t mode, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[SIMD_FMT_W];
     int32_t result;
@@ -490,7 +490,7 @@ MipsISA::dspMuleq(int32_t a, int32_t b, int32_t mode, uint32_t *dspctl)
 }
 
 int64_t
-MipsISA::dspDpaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
+La32rISA::dspDpaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
     int32_t infmt, int32_t outfmt, int32_t postsat, int32_t mode,
     uint32_t *dspctl)
 {
@@ -557,7 +557,7 @@ MipsISA::dspDpaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
 }
 
 int64_t
-MipsISA::dspDpsq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
+La32rISA::dspDpsq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
     int32_t infmt, int32_t outfmt, int32_t postsat, int32_t mode,
     uint32_t *dspctl)
 {
@@ -624,7 +624,7 @@ MipsISA::dspDpsq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
 }
 
 int64_t
-MipsISA::dspDpa(int64_t dspac, int32_t a, int32_t b, int32_t ac,
+La32rISA::dspDpa(int64_t dspac, int32_t a, int32_t b, int32_t ac,
                 int32_t fmt, int32_t sign, int32_t mode)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -652,7 +652,7 @@ MipsISA::dspDpa(int64_t dspac, int32_t a, int32_t b, int32_t ac,
 }
 
 int64_t
-MipsISA::dspDps(int64_t dspac, int32_t a, int32_t b, int32_t ac,
+La32rISA::dspDps(int64_t dspac, int32_t a, int32_t b, int32_t ac,
                 int32_t fmt, int32_t sign, int32_t mode)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -680,7 +680,7 @@ MipsISA::dspDps(int64_t dspac, int32_t a, int32_t b, int32_t ac,
 }
 
 int64_t
-MipsISA::dspMaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
+La32rISA::dspMaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
                  int32_t fmt, int32_t mode, int32_t saturate, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt - 1];
@@ -724,7 +724,7 @@ MipsISA::dspMaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
 }
 
 int64_t
-MipsISA::dspMulsa(int64_t dspac, int32_t a, int32_t b, int32_t ac, int32_t fmt)
+La32rISA::dspMulsa(int64_t dspac, int32_t a, int32_t b, int32_t ac, int32_t fmt)
 {
     uint64_t a_values[SIMD_MAX_VALS];
     uint64_t b_values[SIMD_MAX_VALS];
@@ -738,7 +738,7 @@ MipsISA::dspMulsa(int64_t dspac, int32_t a, int32_t b, int32_t ac, int32_t fmt)
 }
 
 int64_t
-MipsISA::dspMulsaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
+La32rISA::dspMulsaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
     int32_t fmt, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -767,7 +767,7 @@ MipsISA::dspMulsaq(int64_t dspac, int32_t a, int32_t b, int32_t ac,
 }
 
 void
-MipsISA::dspCmp(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op,
+La32rISA::dspCmp(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op,
     uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -800,7 +800,7 @@ MipsISA::dspCmp(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op,
 }
 
 int32_t
-MipsISA::dspCmpg(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op)
+La32rISA::dspCmpg(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op)
 {
     int nvals = SIMD_NVALS[fmt];
     int32_t result = 0;
@@ -832,7 +832,7 @@ MipsISA::dspCmpg(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op)
 }
 
 int32_t
-MipsISA::dspCmpgd(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op,
+La32rISA::dspCmpgd(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op,
     uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -869,7 +869,7 @@ MipsISA::dspCmpgd(int32_t a, int32_t b, int32_t fmt, int32_t sign, int32_t op,
 }
 
 int32_t
-MipsISA::dspPrece(int32_t a, int32_t infmt, int32_t insign, int32_t outfmt,
+La32rISA::dspPrece(int32_t a, int32_t infmt, int32_t insign, int32_t outfmt,
     int32_t outsign, int32_t mode)
 {
     int sa = 0;
@@ -911,7 +911,7 @@ MipsISA::dspPrece(int32_t a, int32_t infmt, int32_t insign, int32_t outfmt,
 }
 
 int32_t
-MipsISA::dspPrecrqu(int32_t a, int32_t b, uint32_t *dspctl)
+La32rISA::dspPrecrqu(int32_t a, int32_t b, uint32_t *dspctl)
 {
     uint64_t a_values[SIMD_MAX_VALS];
     uint64_t b_values[SIMD_MAX_VALS];
@@ -940,7 +940,7 @@ MipsISA::dspPrecrqu(int32_t a, int32_t b, uint32_t *dspctl)
 }
 
 int32_t
-MipsISA::dspPrecrq(int32_t a, int32_t b, int32_t fmt, uint32_t *dspctl)
+La32rISA::dspPrecrq(int32_t a, int32_t b, int32_t fmt, uint32_t *dspctl)
 {
     uint64_t a_values[SIMD_MAX_VALS];
     uint64_t b_values[SIMD_MAX_VALS];
@@ -965,7 +965,7 @@ MipsISA::dspPrecrq(int32_t a, int32_t b, int32_t fmt, uint32_t *dspctl)
 }
 
 int32_t
-MipsISA::dspPrecrSra(int32_t a, int32_t b, int32_t sa, int32_t fmt,
+La32rISA::dspPrecrSra(int32_t a, int32_t b, int32_t sa, int32_t fmt,
     int32_t round)
 {
     int nvals = SIMD_NVALS[fmt];
@@ -993,7 +993,7 @@ MipsISA::dspPrecrSra(int32_t a, int32_t b, int32_t sa, int32_t fmt,
 }
 
 int32_t
-MipsISA::dspPick(int32_t a, int32_t b, int32_t fmt, uint32_t *dspctl)
+La32rISA::dspPick(int32_t a, int32_t b, int32_t fmt, uint32_t *dspctl)
 {
     int nvals = SIMD_NVALS[fmt];
     int32_t result;
@@ -1018,7 +1018,7 @@ MipsISA::dspPick(int32_t a, int32_t b, int32_t fmt, uint32_t *dspctl)
 }
 
 int32_t
-MipsISA::dspPack(int32_t a, int32_t b, int32_t fmt)
+La32rISA::dspPack(int32_t a, int32_t b, int32_t fmt)
 {
     int32_t result;
     uint64_t a_values[SIMD_MAX_VALS];
@@ -1037,7 +1037,7 @@ MipsISA::dspPack(int32_t a, int32_t b, int32_t fmt)
 }
 
 int32_t
-MipsISA::dspExtr(int64_t dspac, int32_t fmt, int32_t sa, int32_t round,
+La32rISA::dspExtr(int64_t dspac, int32_t fmt, int32_t sa, int32_t round,
     int32_t saturate, uint32_t *dspctl)
 {
     int32_t result = 0;
@@ -1080,7 +1080,7 @@ MipsISA::dspExtr(int64_t dspac, int32_t fmt, int32_t sa, int32_t round,
 }
 
 int32_t
-MipsISA::dspExtp(int64_t dspac, int32_t size, uint32_t *dspctl)
+La32rISA::dspExtp(int64_t dspac, int32_t size, uint32_t *dspctl)
 {
     int32_t pos = 0;
     int32_t result = 0;
@@ -1100,7 +1100,7 @@ MipsISA::dspExtp(int64_t dspac, int32_t size, uint32_t *dspctl)
 }
 
 int32_t
-MipsISA::dspExtpd(int64_t dspac, int32_t size, uint32_t *dspctl)
+La32rISA::dspExtpd(int64_t dspac, int32_t size, uint32_t *dspctl)
 {
     int32_t pos = 0;
     int32_t result = 0;
@@ -1124,7 +1124,7 @@ MipsISA::dspExtpd(int64_t dspac, int32_t size, uint32_t *dspctl)
 }
 
 void
-MipsISA::simdPack(uint64_t *values_ptr, int32_t *reg, int32_t fmt)
+La32rISA::simdPack(uint64_t *values_ptr, int32_t *reg, int32_t fmt)
 {
     int nvals = SIMD_NVALS[fmt];
     int nbits = SIMD_NBITS[fmt];
@@ -1136,7 +1136,7 @@ MipsISA::simdPack(uint64_t *values_ptr, int32_t *reg, int32_t fmt)
 }
 
 void
-MipsISA::simdUnpack(int32_t reg, uint64_t *values_ptr, int32_t fmt, int32_t sign)
+La32rISA::simdUnpack(int32_t reg, uint64_t *values_ptr, int32_t fmt, int32_t sign)
 {
     int nvals = SIMD_NVALS[fmt];
     int nbits = SIMD_NBITS[fmt];
@@ -1158,7 +1158,7 @@ MipsISA::simdUnpack(int32_t reg, uint64_t *values_ptr, int32_t fmt, int32_t sign
 }
 
 void
-MipsISA::writeDSPControl(uint32_t *dspctl, uint32_t value, uint32_t mask)
+La32rISA::writeDSPControl(uint32_t *dspctl, uint32_t value, uint32_t mask)
 {
     uint32_t fmask = 0;
 
@@ -1175,7 +1175,7 @@ MipsISA::writeDSPControl(uint32_t *dspctl, uint32_t value, uint32_t mask)
 }
 
 uint32_t
-MipsISA::readDSPControl(uint32_t *dspctl, uint32_t mask)
+La32rISA::readDSPControl(uint32_t *dspctl, uint32_t mask)
 {
     uint32_t fmask = 0;
 

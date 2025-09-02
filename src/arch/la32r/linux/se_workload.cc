@@ -38,12 +38,12 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/linux/se_workload.hh"
+#include "arch/la32r/linux/se_workload.hh"
 
 #include <sys/syscall.h>
 
-#include "arch/mips/process.hh"
-#include "arch/mips/regs/misc.hh"
+#include "arch/la32r/process.hh"
+#include "arch/la32r/regs/misc.hh"
 #include "base/loader/object_file.hh"
 #include "base/trace.hh"
 #include "cpu/thread_context.hh"
@@ -61,7 +61,7 @@ class LinuxLoader : public Process::Loader
     Process *
     load(const ProcessParams &params, loader::ObjectFile *obj) override
     {
-        if (obj->getArch() != loader::Mips)
+        if (obj->getArch() != loader::La32r)
             return nullptr;
 
         auto opsys = obj->getOpSys();
@@ -74,7 +74,7 @@ class LinuxLoader : public Process::Loader
         if (opsys != loader::Linux)
             return nullptr;
 
-        return new MipsProcess(params, obj);
+        return new La32rProcess(params, obj);
     }
 };
 
@@ -82,7 +82,7 @@ LinuxLoader linuxLoader;
 
 } // anonymous namespace
 
-namespace MipsISA
+namespace La32rISA
 {
 
 void
@@ -168,13 +168,13 @@ setThreadAreaFunc(SyscallDesc *desc, ThreadContext *tc, VPtr<> addr)
     return 0;
 }
 
-SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
+SyscallDescTable<La32rISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4000, "syscall" },
     { 4001, "exit", exitFunc },
     { 4002, "fork" },
-    { 4003, "read", readFunc<MipsLinux> },
-    { 4004, "write", writeFunc<MipsLinux> },
-    { 4005, "open", openFunc<MipsLinux> },
+    { 4003, "read", readFunc<La32rLinux> },
+    { 4004, "write", writeFunc<La32rLinux> },
+    { 4005, "open", openFunc<La32rLinux> },
     { 4006, "close", closeFunc },
     { 4007, "waitpid" },
     { 4008, "creat" },
@@ -184,11 +184,11 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4012, "chdir" },
     { 4013, "time" },
     { 4014, "mknod" },
-    { 4015, "chmod", chmodFunc<MipsLinux> },
+    { 4015, "chmod", chmodFunc<La32rLinux> },
     { 4016, "lchown", chownFunc },
     { 4017, "break", brkFunc },
     { 4018, "unused#18" },
-    { 4019, "lseek", lseekFunc<MipsLinux> },
+    { 4019, "lseek", lseekFunc<La32rLinux> },
     { 4020, "getpid", getpidFunc },
     { 4021, "mount" },
     { 4022, "umount" },
@@ -223,7 +223,7 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4051, "acct" },
     { 4052, "umount2" },
     { 4053, "lock" },
-    { 4054, "ioctl", ioctlFunc<MipsLinux> },
+    { 4054, "ioctl", ioctlFunc<La32rLinux> },
     { 4055, "fcntl", fcntlFunc },
     { 4056, "mpx" },
     { 4057, "setpgid" },
@@ -246,7 +246,7 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4074, "sethostname", ignoreFunc },
     { 4075, "setrlimit" },
     { 4076, "getrlimit" },
-    { 4077, "getrusage", getrusageFunc<MipsLinux> },
+    { 4077, "getrusage", getrusageFunc<La32rLinux> },
     { 4078, "gettimeofday" },
     { 4079, "settimeofday" },
     { 4080, "getgroups" },
@@ -254,16 +254,16 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4082, "reserved#82" },
     { 4083, "symlink" },
     { 4084, "unused#84" },
-    { 4085, "readlink", readlinkFunc<MipsLinux> },
+    { 4085, "readlink", readlinkFunc<La32rLinux> },
     { 4086, "uselib" },
     { 4087, "swapon", gethostnameFunc },
     { 4088, "reboot" },
     { 4089, "readdir" },
-    { 4090, "mmap", mmapFunc<MipsLinux> },
-    { 4091, "munmap",munmapFunc<MipsLinux> },
-    { 4092, "truncate", truncateFunc<MipsLinux> },
-    { 4093, "ftruncate", ftruncateFunc<MipsLinux> },
-    { 4094, "fchmod", fchmodFunc<MipsLinux> },
+    { 4090, "mmap", mmapFunc<La32rLinux> },
+    { 4091, "munmap",munmapFunc<La32rLinux> },
+    { 4092, "truncate", truncateFunc<La32rLinux> },
+    { 4093, "ftruncate", ftruncateFunc<La32rLinux> },
+    { 4094, "fchmod", fchmodFunc<La32rLinux> },
     { 4095, "fchown", fchownFunc },
     { 4096, "getpriority" },
     { 4097, "setpriority" },
@@ -275,9 +275,9 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4103, "syslog" },
     { 4104, "setitimer" },
     { 4105, "getitimer" },
-    { 4106, "stat",  statFunc<MipsLinux> },
+    { 4106, "stat",  statFunc<La32rLinux> },
     { 4107, "lstat" },
-    { 4108, "fstat", fstatFunc<MipsLinux> },
+    { 4108, "fstat", fstatFunc<La32rLinux> },
     { 4109, "unused#109" },
     { 4110, "iopl" },
     { 4111, "vhangup" },
@@ -285,7 +285,7 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4113, "vm86" },
     { 4114, "wait4" },
     { 4115, "swapoff" },
-    { 4116, "sysinfo", sysinfoFunc<MipsLinux> },
+    { 4116, "sysinfo", sysinfoFunc<La32rLinux> },
     { 4117, "ipc" },
     { 4118, "fsync" },
     { 4119, "sigreturn" },
@@ -315,7 +315,7 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4143, "flock" },
     { 4144, "msync" },
     { 4145, "readv" },
-    { 4146, "writev", writevFunc<MipsLinux> },
+    { 4146, "writev", writevFunc<La32rLinux> },
     { 4147, "cacheflush" },
     { 4148, "cachectl" },
     { 4149, "sysmips" },
@@ -336,7 +336,7 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4164, "sched_get_priority_min" },
     { 4165, "sched_rr_get_interval" },
     { 4166, "nanosleep" },
-    { 4167, "mremap", mremapFunc<MipsLinux> },
+    { 4167, "mremap", mremapFunc<La32rLinux> },
     { 4168, "accept" },
     { 4169, "bind" },
     { 4170, "connect" },
@@ -372,7 +372,7 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4200, "pread64" },
     { 4201, "pwrite64" },
     { 4202, "chown" },
-    { 4203, "getcwd", getcwdFunc<MipsLinux> },
+    { 4203, "getcwd", getcwdFunc<La32rLinux> },
     { 4204, "capget" },
     { 4205, "capset" },
     { 4206, "sigalstack" },
@@ -383,8 +383,8 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4211, "truncate64" },
     { 4212, "ftruncate64" },
     { 4213, "stat64" },
-    { 4214, "lstat64", lstat64Func<MipsLinux> },
-    { 4215, "fstat64", fstat64Func<MipsLinux> },
+    { 4214, "lstat64", lstat64Func<La32rLinux> },
+    { 4215, "fstat64", fstat64Func<La32rLinux> },
     { 4216, "pivot_root" },
     { 4217, "mincore" },
     { 4218, "madvise" },
@@ -491,5 +491,5 @@ SyscallDescTable<MipsISA::SEWorkload::SyscallABI> EmuLinux::syscallDescs = {
     { 4319, "eventfd" }
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5

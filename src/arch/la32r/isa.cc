@@ -26,26 +26,26 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/isa.hh"
+#include "arch/la32r/isa.hh"
 
-#include "arch/mips/mt.hh"
-#include "arch/mips/mt_constants.hh"
-#include "arch/mips/pra_constants.hh"
-#include "arch/mips/regs/float.hh"
-#include "arch/mips/regs/int.hh"
-#include "arch/mips/regs/misc.hh"
+#include "arch/la32r/mt.hh"
+#include "arch/la32r/mt_constants.hh"
+#include "arch/la32r/pra_constants.hh"
+#include "arch/la32r/regs/float.hh"
+#include "arch/la32r/regs/int.hh"
+#include "arch/la32r/regs/misc.hh"
 #include "base/bitfield.hh"
 #include "cpu/base.hh"
 #include "cpu/reg_class.hh"
 #include "cpu/thread_context.hh"
 #include "debug/MatRegs.hh"
-#include "debug/MipsPRA.hh"
-#include "params/MipsISA.hh"
+#include "debug/La32rPRA.hh"
+#include "params/La32rISA.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 std::string
@@ -110,7 +110,7 @@ constexpr RegClass ccRegClass(CCRegClass, CCRegClassName, 0, debug::IntRegs);
 
 } // anonymous namespace
 
-ISA::ISA(const Params &p) : BaseISA(p, "mips"), numThreads(p.num_threads),
+ISA::ISA(const Params &p) : BaseISA(p, "la32r"), numThreads(p.num_threads),
     numVpes(p.num_vpes)
 {
     _regClasses.push_back(&intRegClass);
@@ -203,11 +203,17 @@ ISA::copyRegsFrom(ThreadContext *src)
     tc->pcState(src->pcState());
 }
 
+void
+ISA::resetThread()
+{
+    // Clear all miscellaneous registers
+    clear();
+}
 
 void
 ISA::configCP()
 {
-    DPRINTF(MipsPRA, "Resetting CP0 State with %i TCs and %i VPEs\n",
+    DPRINTF(La32rPRA, "Resetting CP0 State with %i TCs and %i VPEs\n",
             numThreads, numVpes);
 
     CoreSpecific cp;
@@ -218,7 +224,7 @@ ISA::configCP()
     // Do Initialization for MT cores here (eventually use
     // core_name parameter to toggle this initialization)
     // ===================================================
-    DPRINTF(MipsPRA, "Initializing CP0 State.... ");
+    DPRINTF(La32rPRA, "Initializing CP0 State.... ");
 
     PRIdReg procId = readMiscRegNoEffect(misc_reg::Prid);
     procId.coOp = cp.CP0_PRId_CompanyOptions;
@@ -465,7 +471,7 @@ ISA::readMiscRegNoEffect(RegIndex idx, ThreadID tid) const
 {
     unsigned reg_sel = (bankType[idx] == perThreadContext)
         ? tid : getVPENum(tid);
-    DPRINTF(MipsPRA, "Reading CP0 Register:%u Select:%u (%s) (%lx).\n",
+    DPRINTF(La32rPRA, "Reading CP0 Register:%u Select:%u (%s) (%lx).\n",
             idx / 8, idx % 8, miscRegNames[idx], miscRegFile[idx][reg_sel]);
     return miscRegFile[idx][reg_sel];
 }
@@ -478,7 +484,7 @@ ISA::readMiscReg(RegIndex idx, ThreadID tid)
 {
     unsigned reg_sel = (bankType[idx] == perThreadContext)
         ? tid : getVPENum(tid);
-    DPRINTF(MipsPRA,
+    DPRINTF(La32rPRA,
             "Reading CP0 Register:%u Select:%u (%s) with effect (%lx).\n",
             idx / 8, idx % 8, miscRegNames[idx], miscRegFile[idx][reg_sel]);
 
@@ -490,7 +496,7 @@ ISA::setMiscRegNoEffect(RegIndex idx, RegVal val, ThreadID tid)
 {
     unsigned reg_sel = (bankType[idx] == perThreadContext)
         ? tid : getVPENum(tid);
-    DPRINTF(MipsPRA,
+    DPRINTF(La32rPRA,
             "[tid:%i] Setting (direct set) CP0 Register:%u "
             "Select:%u (%s) to %#x.\n",
             tid, idx / 8, idx % 8, miscRegNames[idx], val);
@@ -503,7 +509,7 @@ ISA::setRegMask(RegIndex idx, RegVal val, ThreadID tid)
 {
     unsigned reg_sel = (bankType[idx] == perThreadContext)
         ? tid : getVPENum(tid);
-    DPRINTF(MipsPRA,
+    DPRINTF(La32rPRA,
             "[tid:%i] Setting CP0 Register: %u Select: %u (%s) to %#x\n",
             tid, idx / 8, idx % 8, miscRegNames[idx], val);
     miscRegFile_WriteMask[idx][reg_sel] = val;
@@ -519,7 +525,7 @@ ISA::setMiscReg(RegIndex idx, RegVal val, ThreadID tid)
     int reg_sel = (bankType[idx] == perThreadContext)
         ? tid : getVPENum(tid);
 
-    DPRINTF(MipsPRA,
+    DPRINTF(La32rPRA,
             "[tid:%i] Setting CP0 Register:%u "
             "Select:%u (%s) to %#x, with effect.\n",
             tid, idx / 8, idx % 8, miscRegNames[idx], val);
@@ -547,7 +553,7 @@ ISA::filterCP0Write(RegIndex idx, int reg_sel, RegVal val)
     // Mask off current alue with inverse mask (clear writeable bits)
     curVal &= (~miscRegFile_WriteMask[idx][reg_sel]);
     retVal |= curVal; // Combine the two
-    DPRINTF(MipsPRA,
+    DPRINTF(La32rPRA,
             "filterCP0Write: Mask: %lx, Inverse Mask: %lx, write Val: %x, "
             "current val: %lx, written val: %x\n",
             miscRegFile_WriteMask[idx][reg_sel],
@@ -610,5 +616,5 @@ ISA::processCP0Event(BaseCPU *cpu, CP0EventType cp0EventType)
     }
 }
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5

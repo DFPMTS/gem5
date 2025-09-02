@@ -26,17 +26,17 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_ISA_HH__
-#define __ARCH_MIPS_ISA_HH__
+#ifndef __ARCH_LA32R_ISA_HH__
+#define __ARCH_LA32R_ISA_HH__
 
 #include <queue>
 #include <string>
 #include <vector>
 
 #include "arch/generic/isa.hh"
-#include "arch/mips/pcstate.hh"
-#include "arch/mips/regs/misc.hh"
-#include "arch/mips/types.hh"
+#include "arch/la32r/pcstate.hh"
+#include "arch/la32r/regs/misc.hh"
+#include "arch/la32r/types.hh"
 #include "base/types.hh"
 #include "cpu/reg_class.hh"
 #include "sim/eventq.hh"
@@ -47,10 +47,10 @@ namespace gem5
 
 class BaseCPU;
 class Checkpoint;
-struct MipsISAParams;
+struct La32rISAParams;
 class ThreadContext;
 
-namespace MipsISA
+namespace La32rISA
 {
     class ISA : public BaseISA
     {
@@ -58,7 +58,7 @@ namespace MipsISA
         // The MIPS name for this file is CP0 or Coprocessor 0
         typedef ISA CP0;
 
-        using Params = MipsISAParams;
+        using Params = La32rISAParams;
 
       protected:
         // Number of threads and vpes an individual ISA state can handle
@@ -182,8 +182,10 @@ namespace MipsISA
         }
 
         void copyRegsFrom(ThreadContext *src) override;
+
+        void resetThread() override;
     };
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

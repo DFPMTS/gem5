@@ -26,8 +26,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_MT_HH__
-#define __ARCH_MIPS_MT_HH__
+#ifndef __ARCH_LA32R_MT_HH__
+#define __ARCH_LA32R_MT_HH__
 
 /**
  * @file
@@ -37,12 +37,12 @@
 
 #include <iostream>
 
-#include "arch/mips/faults.hh"
-#include "arch/mips/mt_constants.hh"
-#include "arch/mips/pcstate.hh"
-#include "arch/mips/pra_constants.hh"
-#include "arch/mips/regs/int.hh"
-#include "arch/mips/regs/misc.hh"
+#include "arch/la32r/faults.hh"
+#include "arch/la32r/mt_constants.hh"
+#include "arch/la32r/pcstate.hh"
+#include "arch/la32r/pra_constants.hh"
+#include "arch/la32r/regs/int.hh"
+#include "arch/la32r/regs/misc.hh"
 #include "base/bitfield.hh"
 #include "base/logging.hh"
 #include "base/trace.hh"
@@ -51,7 +51,7 @@
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 static inline RegVal
@@ -138,7 +138,7 @@ haltThread(TC *tc)
         // Save last known PC in TCRestart
         // @TODO: Needs to check if this is a branch and if so,
         // take previous instruction
-        auto &pc = tc->pcState().template as<MipsISA::PCState>();
+        auto &pc = tc->pcState().template as<La32rISA::PCState>();
         tc->setMiscReg(misc_reg::TcRestart, pc.npc());
 
         warn("%i: Halting thread %i in %s @ PC %x, setting restart PC to %x",
@@ -327,7 +327,7 @@ updateTCStatusView(TC *tc)
     tc->setMiscRegNoEffect(misc_reg::TcStatus, tcStatus);
 }
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

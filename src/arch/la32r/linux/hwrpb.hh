@@ -22,10 +22,10 @@
  * SOFTWARE.
  */
 
-#ifndef __ARCH_MIPS_LINUX_HWRPB_HH__
-#define __ARCH_MIPS_LINUX_HWRPB_HH__
+#ifndef __ARCH_LA32R_LINUX_HWRPB_HH__
+#define __ARCH_LA32R_LINUX_HWRPB_HH__
 
-#include "arch/mips/linux/aligned.hh"
+#include "arch/la32r/linux/aligned.hh"
 
 namespace gem5
 {
@@ -46,4 +46,4 @@ namespace linux
 } // namespace linux
 } // namespace gem5
 
-#endif // __ARCH_MIPS_LINUX_HWRPB_HH__
+#endif // __ARCH_LA32R_LINUX_HWRPB_HH__

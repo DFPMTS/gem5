@@ -27,21 +27,21 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_PAGE_SIZE_HH__
-#define __ARCH_MIPS_PAGE_SIZE_HH__
+#ifndef __ARCH_LA32R_PAGE_SIZE_HH__
+#define __ARCH_LA32R_PAGE_SIZE_HH__
 
 #include "base/types.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 const Addr PageShift = 13;
 const Addr PageBytes = 1ULL << PageShift;
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_PAGE_SIZE_HH__
+#endif // __ARCH_LA32R_PAGE_SIZE_HH__

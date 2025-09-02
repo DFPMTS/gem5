@@ -182,6 +182,8 @@ namespace MipsISA
         }
 
         void copyRegsFrom(ThreadContext *src) override;
+        
+        void resetThread() override;
     };
 } // namespace MipsISA
 } // namespace gem5

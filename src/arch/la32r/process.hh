@@ -26,8 +26,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __MIPS_PROCESS_HH__
-#define __MIPS_PROCESS_HH__
+#ifndef __LA32R_PROCESS_HH__
+#define __LA32R_PROCESS_HH__
 
 #include "sim/process.hh"
 
@@ -39,10 +39,10 @@ namespace loader
 class ObjectFile;
 } // namespace loader
 
-class MipsProcess : public Process
+class La32rProcess : public Process
 {
   public:
-    MipsProcess(const ProcessParams &params, loader::ObjectFile *objFile);
+    La32rProcess(const ProcessParams &params, loader::ObjectFile *objFile);
 
   protected:
     void initState();
@@ -53,4 +53,4 @@ class MipsProcess : public Process
 
 } // namespace gem5
 
-#endif // __MIPS_PROCESS_HH__
+#endif // __LA32R_PROCESS_HH__

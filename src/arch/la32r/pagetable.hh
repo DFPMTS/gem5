@@ -27,8 +27,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_PAGETABLE_H__
-#define __ARCH_MIPS_PAGETABLE_H__
+#ifndef __ARCH_LA32R_PAGETABLE_H__
+#define __ARCH_LA32R_PAGETABLE_H__
 
 #include "base/logging.hh"
 #include "base/types.hh"
@@ -37,7 +37,7 @@
 namespace gem5
 {
 
-namespace MipsISA {
+namespace La32rISA {
 
 // ITB/DTB page table entry
 struct PTE
@@ -107,7 +107,7 @@ struct TlbEntry
 
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_PAGETABLE_H__
+#endif // __ARCH_LA32R_PAGETABLE_H__

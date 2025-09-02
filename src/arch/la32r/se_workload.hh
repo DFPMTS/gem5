@@ -25,12 +25,12 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_SE_WORKLOAD_HH__
-#define __ARCH_MIPS_SE_WORKLOAD_HH__
+#ifndef __ARCH_LA32R_SE_WORKLOAD_HH__
+#define __ARCH_LA32R_SE_WORKLOAD_HH__
 
-#include "arch/mips/regs/int.hh"
-#include "arch/mips/remote_gdb.hh"
-#include "params/MipsSEWorkload.hh"
+#include "arch/la32r/regs/int.hh"
+#include "arch/la32r/remote_gdb.hh"
+#include "params/La32rSEWorkload.hh"
 #include "sim/se_workload.hh"
 #include "sim/syscall_abi.hh"
 #include "sim/syscall_desc.hh"
@@ -38,13 +38,13 @@
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 class SEWorkload : public gem5::SEWorkload
 {
   public:
-    PARAMS(MipsSEWorkload);
+    PARAMS(La32rSEWorkload);
 
     SEWorkload(const Params &p, Addr page_shift) :
         gem5::SEWorkload(p, page_shift)
@@ -58,7 +58,7 @@ class SEWorkload : public gem5::SEWorkload
                 params().remote_gdb_port, system);
     }
 
-    loader::Arch getArch() const override { return loader::Mips; }
+    loader::Arch getArch() const override { return loader::La32r; }
 
     struct SyscallABI : public GenericSyscallABI64
     {
@@ -66,32 +66,32 @@ class SEWorkload : public gem5::SEWorkload
     };
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 
 namespace guest_abi
 {
 
 template <>
-struct Result<MipsISA::SEWorkload::SyscallABI, SyscallReturn>
+struct Result<La32rISA::SEWorkload::SyscallABI, SyscallReturn>
 {
     static void
     store(ThreadContext *tc, const SyscallReturn &ret)
     {
         if (ret.successful()) {
             // no error
-            tc->setReg(MipsISA::int_reg::SyscallSuccess, (RegVal)0);
-            tc->setReg(MipsISA::int_reg::V0, ret.returnValue());
+            tc->setReg(La32rISA::int_reg::SyscallSuccess, (RegVal)0);
+            tc->setReg(La32rISA::int_reg::V0, ret.returnValue());
         } else {
             // got an error, return details
-            tc->setReg(MipsISA::int_reg::SyscallSuccess, (uint32_t)(-1));
-            tc->setReg(MipsISA::int_reg::V0, ret.errnoValue());
+            tc->setReg(La32rISA::int_reg::SyscallSuccess, (uint32_t)(-1));
+            tc->setReg(La32rISA::int_reg::V0, ret.errnoValue());
         }
         if (ret.count() > 1)
-            tc->setReg(MipsISA::int_reg::V1, ret.value2());
+            tc->setReg(La32rISA::int_reg::V1, ret.value2());
     }
 };
 
 } // namespace guest_abi
 } // namespace gem5
 
-#endif // __ARCH_MIPS_SE_WORKLOAD_HH__
+#endif // __ARCH_LA32R_SE_WORKLOAD_HH__

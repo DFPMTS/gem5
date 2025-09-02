@@ -27,8 +27,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_REGS_FLOAT_HH__
-#define __ARCH_MIPS_REGS_FLOAT_HH__
+#ifndef __ARCH_LA32R_REGS_FLOAT_HH__
+#define __ARCH_LA32R_REGS_FLOAT_HH__
 
 #include <cstdint>
 
@@ -37,7 +37,7 @@
 
 namespace gem5
 {
-namespace MipsISA
+namespace La32rISA
 {
 namespace float_reg
 {
@@ -157,7 +157,7 @@ enum FCSRFields
 const uint32_t MIPS32_QNAN = 0x7fbfffff;
 const uint64_t MIPS64_QNAN = 0x7ff7ffffffffffffULL;
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

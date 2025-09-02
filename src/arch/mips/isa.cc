@@ -203,6 +203,13 @@ ISA::copyRegsFrom(ThreadContext *src)
     tc->pcState(src->pcState());
 }
 
+void
+ISA::resetThread()
+{
+    // Clear all miscellaneous registers
+    clear();
+}
+
 
 void
 ISA::configCP()

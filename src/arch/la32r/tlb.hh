@@ -27,17 +27,17 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_TLB_HH__
-#define __ARCH_MIPS_TLB_HH__
+#ifndef __ARCH_LA32R_TLB_HH__
+#define __ARCH_LA32R_TLB_HH__
 
 #include <map>
 
 #include "arch/generic/tlb.hh"
-#include "arch/mips/pagetable.hh"
-#include "arch/mips/utility.hh"
+#include "arch/la32r/pagetable.hh"
+#include "arch/la32r/utility.hh"
 #include "base/statistics.hh"
 #include "mem/request.hh"
-#include "params/MipsTLB.hh"
+#include "params/La32rTLB.hh"
 #include "sim/sim_object.hh"
 
 namespace gem5
@@ -48,7 +48,7 @@ class ThreadContext;
 /* MIPS does not distinguish between a DTLB and an ITLB -> unified TLB
    However, to maintain compatibility with other architectures, we'll
    simply create an ITLB and DTLB that will point to the real TLB */
-namespace MipsISA {
+namespace La32rISA {
 
 class TLB : public BaseTLB
 {
@@ -56,19 +56,19 @@ class TLB : public BaseTLB
     typedef std::multimap<Addr, int> PageTable;
     PageTable lookupTable;      // Quick lookup into page table
 
-    MipsISA::PTE *table;        // the Page Table
+    La32rISA::PTE *table;        // the Page Table
     int size;                   // TLB Size
     int nlu;                    // not last used entry (for replacement)
 
     void nextnlu() { if (++nlu >= size) nlu = 0; }
-    MipsISA::PTE *lookup(Addr vpn, uint8_t asn) const;
+    La32rISA::PTE *lookup(Addr vpn, uint8_t asn) const;
 
   public:
-    typedef MipsTLBParams Params;
+    typedef La32rTLBParams Params;
     TLB(const Params &p);
 
     int probeEntry(Addr vpn,uint8_t) const;
-    MipsISA::PTE *getEntry(unsigned) const;
+    La32rISA::PTE *getEntry(unsigned) const;
     virtual ~TLB();
 
     void takeOverFrom(BaseTLB *otlb) override {}
@@ -76,9 +76,9 @@ class TLB : public BaseTLB
     int smallPages;
     int getsize() const { return size; }
 
-    MipsISA::PTE &index(bool advance = true);
-    void insert(Addr vaddr, MipsISA::PTE &pte);
-    void insertAt(MipsISA::PTE &pte, unsigned Index, int _smallPages);
+    La32rISA::PTE &index(bool advance = true);
+    void insert(Addr vaddr, La32rISA::PTE &pte);
+    void insertAt(La32rISA::PTE &pte, unsigned Index, int _smallPages);
     void flushAll() override;
     void demapPage(Addr vaddr, uint64_t asn) override
     {
@@ -106,7 +106,7 @@ class TLB : public BaseTLB
         ThreadContext *tc, BaseMMU::Mode mode) const override;
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __MIPS_MEMORY_HH__
+#endif // __LA32R_MEMORY_HH__

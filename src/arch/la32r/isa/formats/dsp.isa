@@ -35,24 +35,24 @@ output header {{
     /**
      * Base class for integer operations.
      */
-    class DspIntOp : public MipsStaticInst
+    class DspIntOp : public La32rStaticInst
     {
       protected:
 
         /// Constructor
         DspIntOp(const char *mnem, MachInst _machInst, OpClass __opClass) :
-            MipsStaticInst(mnem, _machInst, __opClass)
+            La32rStaticInst(mnem, _machInst, __opClass)
         {
         }
     };
 
-    class DspHiLoOp : public MipsStaticInst
+    class DspHiLoOp : public La32rStaticInst
     {
       protected:
 
         /// Constructor
         DspHiLoOp(const char *mnem, MachInst _machInst, OpClass __opClass) :
-            MipsStaticInst(mnem, _machInst, __opClass)
+            La32rStaticInst(mnem, _machInst, __opClass)
         {
         }
     };

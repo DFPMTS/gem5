@@ -27,9 +27,9 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/interrupts.hh"
+#include "arch/la32r/interrupts.hh"
 
-#include "arch/mips/pra_constants.hh"
+#include "arch/la32r/pra_constants.hh"
 #include "base/trace.hh"
 #include "cpu/thread_context.hh"
 #include "debug/Interrupt.hh"
@@ -37,7 +37,7 @@
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 enum InterruptLevels
@@ -90,7 +90,7 @@ Interrupts::post(int int_num)
 void
 Interrupts::post(int int_num, int index)
 {
-    fatal("Must use Thread Context when posting MIPS Interrupts in M5");
+    fatal("Must use Thread Context when posting LA32R Interrupts in M5");
 }
 
 void
@@ -108,7 +108,7 @@ Interrupts::clear(int int_num)
 void
 Interrupts::clear(int int_num, int index)
 {
-    fatal("Must use Thread Context when clearing MIPS Interrupts in M5");
+    fatal("Must use Thread Context when clearing LA32R Interrupts in M5");
 }
 
 void
@@ -187,5 +187,5 @@ Interrupts::interruptsPending() const
 
 }
 
-} // namespace MipsISA
+} // namespace LA32rISA
 } // namespace gem5

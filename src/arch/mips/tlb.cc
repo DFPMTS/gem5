@@ -222,8 +222,10 @@ Fault
 TLB::translateAtomic(const RequestPtr &req, ThreadContext *tc,
                      BaseMMU::Mode mode)
 {
-    panic_if(FullSystem, "translateAtomic not implemented in full system.");
-    return tc->getProcessPtr()->pTable->translate(req);
+    // panic_if(FullSystem, "translateAtomic not implemented in full system.");
+    // return tc->getProcessPtr()->pTable->translate(req);
+    req->setPaddr(req->getVaddr());
+    return NoFault;
 }
 
 void

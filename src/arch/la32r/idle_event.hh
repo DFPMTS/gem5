@@ -26,8 +26,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_IDLE_EVENT_HH__
-#define __ARCH_MIPS_IDLE_EVENT_HH__
+#ifndef __ARCH_LA32R_IDLE_EVENT_HH__
+#define __ARCH_LA32R_IDLE_EVENT_HH__
 
 #include "cpu/pc_event.hh"
 
@@ -45,4 +45,4 @@ class IdleStartEvent : public PCEvent
 
 } // namespace gem5
 
-#endif // __ARCH_MIPS_IDLE_EVENT_HH__
+#endif // __ARCH_LA32R_IDLE_EVENT_HH__

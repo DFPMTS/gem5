@@ -27,15 +27,15 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_REGS_INT_HH__
-#define __ARCH_MIPS_REGS_INT_HH__
+#ifndef __ARCH_LA32R_REGS_INT_HH__
+#define __ARCH_LA32R_REGS_INT_HH__
 
 #include "cpu/reg_class.hh"
 #include "debug/IntRegs.hh"
 
 namespace gem5
 {
-namespace MipsISA
+namespace La32rISA
 {
 
 // Constants Related to the number of registers
@@ -208,7 +208,7 @@ inline constexpr auto
     &SyscallSuccess = A3;
 
 } // namespace int_reg
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

@@ -27,77 +27,77 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/faults.hh"
+#include "arch/la32r/faults.hh"
 
-#include "arch/mips/pra_constants.hh"
+#include "arch/la32r/pra_constants.hh"
 #include "base/trace.hh"
 #include "cpu/base.hh"
 #include "cpu/thread_context.hh"
-#include "debug/MipsPRA.hh"
+#include "debug/La32rPRA.hh"
 #include "mem/page_table.hh"
 #include "sim/process.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
-typedef MipsFaultBase::FaultVals FaultVals;
+typedef La32rFaultBase::FaultVals FaultVals;
 
-template <> FaultVals MipsFault<SystemCallFault>::vals =
+template <> FaultVals La32rFault<SystemCallFault>::vals =
     { "Syscall", 0x180, ExcCodeSys };
 
-template <> FaultVals MipsFault<ReservedInstructionFault>::vals =
+template <> FaultVals La32rFault<ReservedInstructionFault>::vals =
     { "Reserved Instruction Fault", 0x180, ExcCodeRI };
 
-template <> FaultVals MipsFault<ThreadFault>::vals =
+template <> FaultVals La32rFault<ThreadFault>::vals =
     { "Thread Fault", 0x180, ExcCodeDummy };
 
-template <> FaultVals MipsFault<IntegerOverflowFault>::vals =
+template <> FaultVals La32rFault<IntegerOverflowFault>::vals =
     { "Integer Overflow Exception", 0x180, ExcCodeOv };
 
-template <> FaultVals MipsFault<TrapFault>::vals =
+template <> FaultVals La32rFault<TrapFault>::vals =
     { "Trap", 0x180, ExcCodeTr };
 
-template <> FaultVals MipsFault<BreakpointFault>::vals =
+template <> FaultVals La32rFault<BreakpointFault>::vals =
     { "Breakpoint", 0x180, ExcCodeBp };
 
-template <> FaultVals MipsFault<DspStateDisabledFault>::vals =
+template <> FaultVals La32rFault<DspStateDisabledFault>::vals =
     { "DSP Disabled Fault", 0x180, ExcCodeDummy };
 
-template <> FaultVals MipsFault<MachineCheckFault>::vals =
+template <> FaultVals La32rFault<MachineCheckFault>::vals =
     { "Machine Check", 0x180, ExcCodeMCheck };
 
-template <> FaultVals MipsFault<ResetFault>::vals =
+template <> FaultVals La32rFault<ResetFault>::vals =
     { "Reset Fault", 0x000, ExcCodeDummy };
 
-template <> FaultVals MipsFault<SoftResetFault>::vals =
+template <> FaultVals La32rFault<SoftResetFault>::vals =
     { "Soft Reset Fault", 0x000, ExcCodeDummy };
 
-template <> FaultVals MipsFault<NonMaskableInterrupt>::vals =
+template <> FaultVals La32rFault<NonMaskableInterrupt>::vals =
     { "Non Maskable Interrupt", 0x000, ExcCodeDummy };
 
-template <> FaultVals MipsFault<CoprocessorUnusableFault>::vals =
+template <> FaultVals La32rFault<CoprocessorUnusableFault>::vals =
     { "Coprocessor Unusable Fault", 0x180, ExcCodeCpU };
 
-template <> FaultVals MipsFault<InterruptFault>::vals =
+template <> FaultVals La32rFault<InterruptFault>::vals =
     { "Interrupt", 0x000, ExcCodeInt };
 
-template <> FaultVals MipsFault<AddressErrorFault>::vals =
+template <> FaultVals La32rFault<AddressErrorFault>::vals =
     { "Address Error", 0x180, ExcCodeDummy };
 
-template <> FaultVals MipsFault<TlbInvalidFault>::vals =
+template <> FaultVals La32rFault<TlbInvalidFault>::vals =
     { "Invalid TLB Entry Exception", 0x180, ExcCodeDummy };
 
-template <> FaultVals MipsFault<TlbRefillFault>::vals =
+template <> FaultVals La32rFault<TlbRefillFault>::vals =
     { "TLB Refill Exception", 0x180, ExcCodeDummy };
 
-template <> MipsFaultBase::FaultVals MipsFault<TlbModifiedFault>::vals =
+template <> La32rFaultBase::FaultVals La32rFault<TlbModifiedFault>::vals =
     { "TLB Modified Exception", 0x180, ExcCodeMod };
 
 void
-MipsFaultBase::setExceptionState(ThreadContext *tc, uint8_t excCode)
+La32rFaultBase::setExceptionState(ThreadContext *tc, uint8_t excCode)
 {
     // modify SRS Ctl - Save CSS, put ESS into CSS
     StatusReg status = tc->readMiscReg(misc_reg::Status);
@@ -115,7 +115,7 @@ MipsFaultBase::setExceptionState(ThreadContext *tc, uint8_t excCode)
 
     // write EPC
     auto pc = tc->pcState().as<PCState>();
-    DPRINTF(MipsPRA, "PC: %s\n", pc);
+    DPRINTF(La32rPRA, "PC: %s\n", pc);
     bool delay_slot = pc.pc() + sizeof(MachInst) != pc.npc();
     tc->setMiscRegNoEffect(misc_reg::Epc,
             pc.pc() - (delay_slot ? sizeof(MachInst) : 0));
@@ -129,10 +129,10 @@ MipsFaultBase::setExceptionState(ThreadContext *tc, uint8_t excCode)
 }
 
 void
-MipsFaultBase::invoke(ThreadContext *tc, const StaticInstPtr &inst)
+La32rFaultBase::invoke(ThreadContext *tc, const StaticInstPtr &inst)
 {
     if (FullSystem) {
-        DPRINTF(MipsPRA, "Fault %s encountered.\n", name());
+        DPRINTF(La32rPRA, "Fault %s encountered.\n", name());
         setExceptionState(tc, code());
         tc->pcState(vect(tc));
     } else {
@@ -144,11 +144,11 @@ void
 ResetFault::invoke(ThreadContext *tc, const StaticInstPtr &inst)
 {
     if (FullSystem) {
-        DPRINTF(MipsPRA, "%s encountered.\n", name());
+        DPRINTF(La32rPRA, "%s encountered.\n", name());
         /* All reset activity must be invoked from here */
         Addr handler = vect(tc);
         tc->pcState(handler);
-        DPRINTF(MipsPRA, "ResetFault::invoke : PC set to %x", handler);
+        DPRINTF(La32rPRA, "ResetFault::invoke : PC set to %x", handler);
     }
 
     // Set Coprocessor 1 (Floating Point) To Usable
@@ -169,5 +169,5 @@ NonMaskableInterrupt::invoke(ThreadContext *tc, const StaticInstPtr &inst)
     panic("Non maskable interrupt not implemented.\n");
 }
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5

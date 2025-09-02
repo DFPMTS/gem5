@@ -44,7 +44,7 @@ output header {{
      * where the disassembly string includes the target address (which
      * may depend on the PC and/or symbol table).
      */
-    class PCDependentDisassembly : public MipsStaticInst
+    class PCDependentDisassembly : public La32rStaticInst
     {
       protected:
         /// Cached program counter from last disassembly
@@ -56,7 +56,7 @@ output header {{
         /// Constructor
         PCDependentDisassembly(const char *mnem, MachInst _machInst,
                                OpClass __opClass)
-            : MipsStaticInst(mnem, _machInst, __opClass),
+            : La32rStaticInst(mnem, _machInst, __opClass),
               cachedPC(0), cachedSymtab(0)
         {
         }
@@ -133,7 +133,7 @@ output decoder {{
     Branch::branchTarget(const PCStateBase &branch_pc) const
     {
         PCStateBase *target_ptr = branch_pc.clone();
-        auto &target = target_ptr->as<MipsISA::PCState>();
+        auto &target = target_ptr->as<La32rISA::PCState>();
         target.advance();
         target.npc(branch_pc.instAddr() + sizeof(MachInst) + disp);
         target.nnpc(target.npc() + sizeof(MachInst));
@@ -144,7 +144,7 @@ output decoder {{
     Jump::branchTarget(ThreadContext *tc) const
     {
         PCStateBase *target_ptr = tc->pcState().clone();
-        auto &target = target_ptr->as<MipsISA::PCState>();
+        auto &target = target_ptr->as<La32rISA::PCState>();
         Addr pc = target.pc();
         target.advance();
         target.npc((pc & 0xF0000000) | disp);

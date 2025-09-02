@@ -26,17 +26,17 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_TYPES_HH__
-#define __ARCH_MIPS_TYPES_HH__
+#ifndef __ARCH_LA32R_TYPES_HH__
+#define __ARCH_LA32R_TYPES_HH__
 
 #include <cstdint>
 
-#include "arch/mips/pcstate.hh"
+#include "arch/la32r/pcstate.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 typedef uint32_t MachInst;
@@ -164,7 +164,7 @@ struct CoreSpecific
       unsigned CP0_Config3;
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
 #endif

@@ -26,24 +26,24 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_DECODER_HH__
-#define __ARCH_MIPS_DECODER_HH__
+#ifndef __ARCH_LA32R_DECODER_HH__
+#define __ARCH_LA32R_DECODER_HH__
 
 #include "arch/generic/decode_cache.hh"
 #include "arch/generic/decoder.hh"
-#include "arch/mips/types.hh"
+#include "arch/la32r/types.hh"
 #include "base/logging.hh"
 #include "base/types.hh"
 #include "cpu/static_inst.hh"
 #include "debug/Decode.hh"
-#include "params/MipsDecoder.hh"
+#include "params/La32rDecoder.hh"
 
 namespace gem5
 {
 
 class BaseISA;
 
-namespace MipsISA
+namespace La32rISA
 {
 
 class Decoder : public InstDecoder
@@ -54,7 +54,7 @@ class Decoder : public InstDecoder
     uint32_t machInst;
 
   public:
-    Decoder(const MipsDecoderParams &p) : InstDecoder(p, &machInst)
+    Decoder(const La32rDecoderParams &p) : InstDecoder(p, &machInst)
     {}
 
     //Use this to give data to the decoder. This should be used
@@ -96,7 +96,7 @@ class Decoder : public InstDecoder
     }
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_DECODER_HH__
+#endif // __ARCH_LA32R_DECODER_HH__

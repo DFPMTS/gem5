@@ -13,8 +13,8 @@ non-sequential numbering of registers.
 
 <!DOCTYPE feature SYSTEM "gdb-target.dtd">
 <target>
- <architecture>mips</architecture>
- <feature name="org.gem5.mips">
+ <architecture>la32r</architecture>
+ <feature name="org.gem5.la32r">
   <reg name="r0" bitsize="32" regnum="0"/>
   <reg name="r1" bitsize="32"/>
   <reg name="r2" bitsize="32"/>

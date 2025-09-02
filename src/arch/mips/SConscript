@@ -43,6 +43,7 @@ Source('idle_event.cc', tags=['mips isa'])
 Source('interrupts.cc', tags=['mips isa'])
 Source('isa.cc', tags=['mips isa'])
 Source('linux/se_workload.cc', tags=['mips isa'])
+Source('bare_metal/fs_workload.cc', tags=['mips isa'])
 Source('pagetable.cc', tags=['mips isa'])
 Source('process.cc', tags=['mips isa'])
 Source('remote_gdb.cc', tags=['mips isa'])
@@ -65,6 +66,11 @@ SimObject('MipsMMU.py', sim_objects=['MipsMMU'], tags=['mips isa'])
 SimObject(
     'MipsSeWorkload.py',
     sim_objects=['MipsSEWorkload', 'MipsEmuLinux'],
+    tags=['mips isa']
+)
+SimObject(
+    'MipsFsWorkload.py',
+    sim_objects=['MipsBareMetal'],
     tags=['mips isa']
 )
 SimObject('MipsTLB.py', sim_objects=['MipsTLB'], tags=['mips isa'])

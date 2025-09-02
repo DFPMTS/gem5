@@ -1,4 +1,6 @@
-# Copyright (c) 2012 ARM Limited
+# -*- mode:python -*-
+
+# Copyright (c) 2020 ARM Limited
 # All rights reserved.
 #
 # The license below extends only to copyright in the software and shall
@@ -33,17 +35,13 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-from m5.objects.BaseISA import BaseISA
-from m5.params import *
-from m5.proxy import *
+from m5.objects.BaseMMU import BaseMMU
+from m5.objects.La32rTLB import La32rTLB
 
 
-class MipsISA(BaseISA):
-    type = "MipsISA"
-    cxx_class = "gem5::MipsISA::ISA"
-    cxx_header = "arch/mips/isa.hh"
-
-    system = Param.System(Parent.any, "System this ISA object belongs to")
-
-    num_threads = Param.UInt8(1, "Maximum number this ISA can handle")
-    num_vpes = Param.UInt8(1, "Maximum number of vpes this ISA can handle")
+class La32rMMU(BaseMMU):
+    type = "La32rMMU"
+    cxx_class = "gem5::La32rISA::MMU"
+    cxx_header = "arch/la32r/mmu.hh"
+    itb = La32rTLB(entry_type="instruction")
+    dtb = La32rTLB(entry_type="data")

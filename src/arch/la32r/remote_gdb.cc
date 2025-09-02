@@ -128,18 +128,18 @@
  * "Stub" to allow remote cpu to debug over a serial line using gdb.
  */
 
-#include "arch/mips/remote_gdb.hh"
+#include "arch/la32r/remote_gdb.hh"
 
 #include <sys/signal.h>
 #include <unistd.h>
 
 #include <string>
 
-#include "arch/mips/decoder.hh"
-#include "arch/mips/gdb-xml/gdb_xml_mips.hh"
-#include "arch/mips/regs/float.hh"
-#include "arch/mips/regs/int.hh"
-#include "arch/mips/regs/misc.hh"
+#include "arch/la32r/decoder.hh"
+#include "arch/la32r/gdb-xml/gdb_xml_la32r.hh"
+#include "arch/la32r/regs/float.hh"
+#include "arch/la32r/regs/int.hh"
+#include "arch/la32r/regs/misc.hh"
 #include "cpu/thread_state.hh"
 #include "debug/GDBAcc.hh"
 #include "debug/GDBMisc.hh"
@@ -149,7 +149,7 @@
 namespace gem5
 {
 
-using namespace MipsISA;
+using namespace La32rISA;
 
 RemoteGDB::RemoteGDB(System *_system, ListenSocketConfig _listen_config)
     : BaseRemoteGDB(_system, _listen_config), regCache(this)
@@ -169,7 +169,7 @@ RemoteGDB::acc(Addr va, size_t len)
 }
 
 void
-RemoteGDB::MipsGdbRegCache::getRegs(ThreadContext *context)
+RemoteGDB::La32rGdbRegCache::getRegs(ThreadContext *context)
 {
     DPRINTF(GDBAcc, "getregs in remotegdb \n");
 
@@ -188,7 +188,7 @@ RemoteGDB::MipsGdbRegCache::getRegs(ThreadContext *context)
 }
 
 void
-RemoteGDB::MipsGdbRegCache::setRegs(ThreadContext *context) const
+RemoteGDB::La32rGdbRegCache::setRegs(ThreadContext *context) const
 {
     DPRINTF(GDBAcc, "setregs in remotegdb \n");
 
@@ -219,7 +219,7 @@ RemoteGDB::getXferFeaturesRead(const std::string &annex, std::string &output)
         { x, std::string(reinterpret_cast<const char *>(Blobs::s), \
         Blobs::s ## _len) }
     static const std::map<std::string, std::string> annexMap {
-        GDB_XML("target.xml", gdb_xml_mips),
+        GDB_XML("target.xml", gdb_xml_la32r),
     };
 #undef GDB_XML
     auto it = annexMap.find(annex);

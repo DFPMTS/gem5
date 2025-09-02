@@ -26,7 +26,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "arch/mips/idle_event.hh"
+#include "arch/la32r/idle_event.hh"
 
 namespace gem5
 {
@@ -34,7 +34,7 @@ namespace gem5
 void
 IdleStartEvent::process(ThreadContext *tc)
 {
-    fatal("Idle Start Event Not Defined for MIPS ISA ");
+    fatal("Idle Start Event Not Defined for LA32R ISA ");
 }
 
 } // namespace gem5

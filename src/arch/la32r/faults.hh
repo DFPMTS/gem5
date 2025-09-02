@@ -27,21 +27,21 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __MIPS_FAULTS_HH__
-#define __MIPS_FAULTS_HH__
+#ifndef __LA32R_FAULTS_HH__
+#define __LA32R_FAULTS_HH__
 
-#include "arch/mips/pra_constants.hh"
-#include "arch/mips/regs/misc.hh"
+#include "arch/la32r/pra_constants.hh"
+#include "arch/la32r/regs/misc.hh"
 #include "cpu/null_static_inst.hh"
 #include "cpu/thread_context.hh"
-#include "debug/MipsPRA.hh"
+#include "debug/La32rPRA.hh"
 #include "sim/faults.hh"
 #include "sim/full_system.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 typedef Addr FaultVect;
@@ -73,7 +73,7 @@ enum ExcCode
     ExcCodeCacheErr = 30
 };
 
-class MipsFaultBase : public FaultBase
+class La32rFaultBase : public FaultBase
 {
   public:
     struct FaultVals
@@ -107,7 +107,7 @@ class MipsFaultBase : public FaultBase
 };
 
 template <typename T>
-class MipsFault : public MipsFaultBase
+class La32rFault : public La32rFaultBase
 {
   protected:
     static FaultVals vals;
@@ -117,21 +117,21 @@ class MipsFault : public MipsFaultBase
     ExcCode code() const { return vals.code; }
 };
 
-class SystemCallFault : public MipsFault<SystemCallFault> {};
-class ReservedInstructionFault : public MipsFault<ReservedInstructionFault> {};
-class ThreadFault : public MipsFault<ThreadFault> {};
-class IntegerOverflowFault : public MipsFault<IntegerOverflowFault> {};
-class TrapFault : public MipsFault<TrapFault> {};
-class BreakpointFault : public MipsFault<BreakpointFault> {};
-class DspStateDisabledFault : public MipsFault<DspStateDisabledFault> {};
+class SystemCallFault : public La32rFault<SystemCallFault> {};
+class ReservedInstructionFault : public La32rFault<ReservedInstructionFault> {};
+class ThreadFault : public La32rFault<ThreadFault> {};
+class IntegerOverflowFault : public La32rFault<IntegerOverflowFault> {};
+class TrapFault : public La32rFault<TrapFault> {};
+class BreakpointFault : public La32rFault<BreakpointFault> {};
+class DspStateDisabledFault : public La32rFault<DspStateDisabledFault> {};
 
-class MachineCheckFault : public MipsFault<MachineCheckFault>
+class MachineCheckFault : public La32rFault<MachineCheckFault>
 {
   public:
     bool isMachineCheckFault() { return true; }
 };
 
-class ResetFault : public MipsFault<ResetFault>
+class ResetFault : public La32rFault<ResetFault>
 {
   public:
     void invoke(ThreadContext * tc, const StaticInstPtr &inst =
@@ -139,21 +139,21 @@ class ResetFault : public MipsFault<ResetFault>
 
 };
 
-class SoftResetFault : public MipsFault<SoftResetFault>
+class SoftResetFault : public La32rFault<SoftResetFault>
 {
   public:
     void invoke(ThreadContext * tc, const StaticInstPtr &inst =
                 nullStaticInstPtr);
 };
 
-class NonMaskableInterrupt : public MipsFault<NonMaskableInterrupt>
+class NonMaskableInterrupt : public La32rFault<NonMaskableInterrupt>
 {
   public:
     void invoke(ThreadContext * tc, const StaticInstPtr &inst =
                 nullStaticInstPtr);
 };
 
-class CoprocessorUnusableFault : public MipsFault<CoprocessorUnusableFault>
+class CoprocessorUnusableFault : public La32rFault<CoprocessorUnusableFault>
 {
   protected:
     int coProcID;
@@ -165,7 +165,7 @@ class CoprocessorUnusableFault : public MipsFault<CoprocessorUnusableFault>
     invoke(ThreadContext * tc, const StaticInstPtr &inst =
            nullStaticInstPtr)
     {
-        MipsFault<CoprocessorUnusableFault>::invoke(tc, inst);
+        La32rFault<CoprocessorUnusableFault>::invoke(tc, inst);
         if (FullSystem) {
             CauseReg cause = tc->readMiscReg(misc_reg::Cause);
             cause.ce = coProcID;
@@ -174,7 +174,7 @@ class CoprocessorUnusableFault : public MipsFault<CoprocessorUnusableFault>
     }
 };
 
-class InterruptFault : public MipsFault<InterruptFault>
+class InterruptFault : public La32rFault<InterruptFault>
 {
   public:
     FaultVect
@@ -187,7 +187,7 @@ class InterruptFault : public MipsFault<InterruptFault>
 };
 
 template <typename T>
-class AddressFault : public MipsFault<T>
+class AddressFault : public La32rFault<T>
 {
   protected:
     Addr vaddr;
@@ -200,7 +200,7 @@ class AddressFault : public MipsFault<T>
     invoke(ThreadContext * tc, const StaticInstPtr &inst =
            nullStaticInstPtr)
     {
-        MipsFault<T>::invoke(tc, inst);
+        La32rFault<T>::invoke(tc, inst);
         if (FullSystem)
             tc->setMiscRegNoEffect(misc_reg::Badvaddr, vaddr);
     }
@@ -254,7 +254,7 @@ class TlbFault : public AddressFault<T>
            nullStaticInstPtr)
     {
         if (FullSystem) {
-            DPRINTF(MipsPRA, "Fault %s encountered.\n", this->name());
+            DPRINTF(La32rPRA, "Fault %s encountered.\n", this->name());
             Addr vect = this->vect(tc);
             setTlbExceptionState(tc, this->code());
             tc->pcState(vect);
@@ -300,34 +300,34 @@ class TlbModifiedFault : public TlbFault<TlbModifiedFault>
         TlbFault<TlbModifiedFault>(asid, vaddr, vpn, false)
     {}
 
-    ExcCode code() const { return MipsFault<TlbModifiedFault>::code(); }
+    ExcCode code() const { return La32rFault<TlbModifiedFault>::code(); }
 };
 
 /*
  * Explicitly declare template static member variables to avoid warnings
  * in some clang versions
  */
-template<> MipsFaultBase::FaultVals MipsFault<SystemCallFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<ReservedInstructionFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<ThreadFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<IntegerOverflowFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<TrapFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<BreakpointFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<DspStateDisabledFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<MachineCheckFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<ResetFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<SoftResetFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<NonMaskableInterrupt>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<CoprocessorUnusableFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<InterruptFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<AddressErrorFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<TlbInvalidFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<TlbRefillFault>::vals;
-template<> MipsFaultBase::FaultVals MipsFault<TlbModifiedFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<SystemCallFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<ReservedInstructionFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<ThreadFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<IntegerOverflowFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<TrapFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<BreakpointFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<DspStateDisabledFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<MachineCheckFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<ResetFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<SoftResetFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<NonMaskableInterrupt>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<CoprocessorUnusableFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<InterruptFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<AddressErrorFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<TlbInvalidFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<TlbRefillFault>::vals;
+template<> La32rFaultBase::FaultVals La32rFault<TlbModifiedFault>::vals;
 
 
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __MIPS_FAULTS_HH__
+#endif // __LA32R_FAULTS_HH__

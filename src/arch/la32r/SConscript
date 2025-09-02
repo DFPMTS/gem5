@@ -29,48 +29,54 @@
 
 Import('*')
 
-if not env['CONF']['USE_MIPS_ISA']:
+if not env['CONF']['USE_LA32R_ISA']:
     Return()
 
-env.TagImplies('mips isa', 'gem5 lib')
+env.TagImplies('la32r isa', 'gem5 lib')
 
-env.TagImplies('isa', 'mips isa')
+env.TagImplies('isa', 'la32r isa')
 
-Source('decoder.cc', tags=['mips isa'])
-Source('dsp.cc', tags=['mips isa'])
-Source('faults.cc', tags=['mips isa'])
-Source('idle_event.cc', tags=['mips isa'])
-Source('interrupts.cc', tags=['mips isa'])
-Source('isa.cc', tags=['mips isa'])
-Source('linux/se_workload.cc', tags=['mips isa'])
-Source('pagetable.cc', tags=['mips isa'])
-Source('process.cc', tags=['mips isa'])
-Source('remote_gdb.cc', tags=['mips isa'])
-Source('se_workload.cc', tags=['mips isa'])
-Source('tlb.cc', tags=['mips isa'])
-Source('utility.cc', tags=['mips isa'])
+Source('decoder.cc', tags=['la32r isa'])
+Source('dsp.cc', tags=['la32r isa'])
+Source('faults.cc', tags=['la32r isa'])
+Source('idle_event.cc', tags=['la32r isa'])
+Source('interrupts.cc', tags=['la32r isa'])
+Source('isa.cc', tags=['la32r isa'])
+Source('linux/se_workload.cc', tags=['la32r isa'])
+Source('bare_metal/fs_workload.cc', tags=['la32r isa'])
+Source('pagetable.cc', tags=['la32r isa'])
+Source('process.cc', tags=['la32r isa'])
+Source('remote_gdb.cc', tags=['la32r isa'])
+Source('se_workload.cc', tags=['la32r isa'])
+Source('tlb.cc', tags=['la32r isa'])
+Source('utility.cc', tags=['la32r isa'])
 
 SimObject(
-    'MipsDecoder.py',
-    sim_objects=['MipsDecoder'],
-    tags=['mips isa']
+    'La32rDecoder.py',
+    sim_objects=['La32rDecoder'],
+    tags=['la32r isa']
 )
 SimObject(
-    'MipsInterrupts.py',
-    sim_objects=['MipsInterrupts'],
-    tags=['mips isa']
+    'La32rInterrupts.py',
+    sim_objects=['La32rInterrupts'],
+    tags=['la32r isa']
 )
-SimObject('MipsISA.py', sim_objects=['MipsISA'], tags=['mips isa'])
-SimObject('MipsMMU.py', sim_objects=['MipsMMU'], tags=['mips isa'])
+SimObject('La32rISA.py', sim_objects=['La32rISA'], tags=['la32r isa'])
+SimObject('La32rMMU.py', sim_objects=['La32rMMU'], tags=['la32r isa'])
 SimObject(
-    'MipsSeWorkload.py',
-    sim_objects=['MipsSEWorkload', 'MipsEmuLinux'],
-    tags=['mips isa']
+    'La32rSeWorkload.py',
+    sim_objects=['La32rSEWorkload', 'La32rEmuLinux'],
+    tags=['la32r isa']
 )
-SimObject('MipsTLB.py', sim_objects=['MipsTLB'], tags=['mips isa'])
+SimObject(
+    'La32rFsWorkload.py',
+    sim_objects=['La32rBareMetal'],
+    tags=['la32r isa']
+)
+SimObject('La32rTLB.py', sim_objects=['La32rTLB'], tags=['la32r isa'])
 
-SimObject('MipsCPU.py', sim_objects=[], tags=['mips isa'])
+SimObject('La32rCPU.py', sim_objects=[], tags=['la32r isa'])
 
-DebugFlag('MipsPRA', tags=['mips isa'])
+DebugFlag('La32rPRA', tags=['la32r isa'])
 
-ISADesc('isa/main.isa', tags=['mips isa'])
+ISADesc('isa/main.isa', tags=['la32r isa'])

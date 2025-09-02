@@ -1,16 +1,9 @@
 # -*- mode:python -*-
 
-# Copyright (c) 2020 ARM Limited
+# Copyright (c) 2016 RISC-V Foundation
+# Copyright (c) 2016 The University of Virginia
+# Copyright (c) 2024 gem5 Contributors
 # All rights reserved.
-#
-# The license below extends only to copyright in the software and shall
-# not be construed as granting a license to any other intellectual
-# property including but not limited to intellectual property relating
-# to a hardware implementation of the functionality of the software
-# licensed hereunder.  You may use the software subject to the license
-# terms below provided that you ensure that this notice is replicated
-# unmodified and in its entirety in all distributions of the software,
-# modified or unmodified, in source code or in binary form.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -35,13 +28,18 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-from m5.objects.BaseMMU import BaseMMU
-from m5.objects.MipsTLB import MipsTLB
+from m5.objects.System import System
+from m5.objects.Workload import (
+    KernelWorkload,
+    Workload,
+)
+from m5.params import *
 
 
-class MipsMMU(BaseMMU):
-    type = "MipsMMU"
-    cxx_class = "gem5::MipsISA::MMU"
-    cxx_header = "arch/mips/mmu.hh"
-    itb = MipsTLB(entry_type="instruction")
-    dtb = MipsTLB(entry_type="data")
+class La32rBareMetal(Workload):
+    type = "La32rBareMetal"
+    cxx_class = "gem5::La32rISA::BareMetal"
+    cxx_header = "arch/la32r/bare_metal/fs_workload.hh"
+
+    bootloader = Param.String("File, that contains the bootloader code")
+    bare_metal = Param.Bool(True, "Using Bare Metal Application?")

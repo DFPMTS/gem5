@@ -35,10 +35,10 @@ output header {{
     /**
      * Base class for MIPS MT ASE operations.
      */
-    class MTOp : public MipsStaticInst
+    class MTOp : public La32rStaticInst
     {
       protected:
-        using MipsStaticInst::MipsStaticInst;
+        using La32rStaticInst::La32rStaticInst;
 
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
@@ -77,13 +77,13 @@ output decoder {{
 
 output header {{
    void getThrRegExValues(ExecContext *xc,
-                          MipsISA::VPEConf0Reg &vpe_conf0,
-                          MipsISA::TCBindReg &tc_bind_mt,
-                          MipsISA::TCBindReg &tc_bind,
-                          MipsISA::VPEControlReg &vpe_control,
-                          MipsISA::MVPConf0Reg &mvp_conf0);
+                          La32rISA::VPEConf0Reg &vpe_conf0,
+                          La32rISA::TCBindReg &tc_bind_mt,
+                          La32rISA::TCBindReg &tc_bind,
+                          La32rISA::VPEControlReg &vpe_control,
+                          La32rISA::MVPConf0Reg &mvp_conf0);
 
-   void getMTExValues(ExecContext *xc, MipsISA::Config3Reg &config3);
+   void getMTExValues(ExecContext *xc, La32rISA::Config3Reg &config3);
 }};
 
 output exec {{

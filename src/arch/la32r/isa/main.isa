@@ -41,7 +41,7 @@
 // MipsISAInst namespace.
 //
 
-namespace MipsISA;
+namespace La32rISA;
 
 //Include the bitfield definitions
 ##include "bitfields.isa"

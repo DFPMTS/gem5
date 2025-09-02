@@ -35,7 +35,7 @@ output header {{
     /**
      * Base class for general Mips memory-format instructions.
      */
-    class Memory : public MipsStaticInst
+    class Memory : public La32rStaticInst
     {
       protected:
         /// Memory request flags.  See mem_req_base.hh.
@@ -45,7 +45,7 @@ output header {{
         int32_t disp;
 
         Memory(const char *mnem, MachInst _machInst, OpClass __opClass)
-            : MipsStaticInst(mnem, _machInst, __opClass),
+            : La32rStaticInst(mnem, _machInst, __opClass),
               disp(sext<16>(OFFSET))
         {
         }

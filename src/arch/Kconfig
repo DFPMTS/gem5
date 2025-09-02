@@ -38,6 +38,7 @@ if BUILD_ISA
 
 rsource "arm/Kconfig"
 rsource "mips/Kconfig"
+rsource "la32r/Kconfig"
 rsource "power/Kconfig"
 rsource "riscv/Kconfig"
 rsource "sparc/Kconfig"

@@ -61,6 +61,8 @@ if m5.defines.buildEnv["USE_ARM_ISA"]:
     )
 if m5.defines.buildEnv["USE_MIPS_ISA"]:
     os_types.add("linux")
+if m5.defines.buildEnv["USE_LA32R_ISA"]:
+    os_types.add("linux")  # TODO that's a lie
 if m5.defines.buildEnv["USE_POWER_ISA"]:
     os_types.add("linux")
 if m5.defines.buildEnv["USE_RISCV_ISA"]:

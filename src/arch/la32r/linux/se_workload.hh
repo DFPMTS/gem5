@@ -26,19 +26,19 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_LINUX_SE_WORKLOAD_HH__
-#define __ARCH_MIPS_LINUX_SE_WORKLOAD_HH__
+#ifndef __ARCH_LA32R_LINUX_SE_WORKLOAD_HH__
+#define __ARCH_LA32R_LINUX_SE_WORKLOAD_HH__
 
-#include "arch/mips/linux/linux.hh"
-#include "arch/mips/page_size.hh"
-#include "arch/mips/se_workload.hh"
-#include "params/MipsEmuLinux.hh"
+#include "arch/la32r/linux/linux.hh"
+#include "arch/la32r/page_size.hh"
+#include "arch/la32r/se_workload.hh"
+#include "params/La32rEmuLinux.hh"
 #include "sim/syscall_desc.hh"
 
 namespace gem5
 {
 
-namespace MipsISA
+namespace La32rISA
 {
 
 class EmuLinux : public SEWorkload
@@ -48,7 +48,7 @@ class EmuLinux : public SEWorkload
     static SyscallDescTable<SyscallABI> syscallDescs;
 
   public:
-    using Params = MipsEmuLinuxParams;
+    using Params = La32rEmuLinuxParams;
 
     EmuLinux(const Params &p) : SEWorkload(p, PageShift) {}
     ByteOrder byteOrder() const override { return ByteOrder::little; }
@@ -56,7 +56,7 @@ class EmuLinux : public SEWorkload
     void syscall(ThreadContext *tc) override;
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif // __ARCH_MIPS_LINUX_SE_WORKLOAD_HH__
+#endif // __ARCH_LA32R_LINUX_SE_WORKLOAD_HH__

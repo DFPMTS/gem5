@@ -64,6 +64,7 @@ enum Arch
     SPARC64,
     SPARC32,
     Mips,
+    La32r,
     X86_64,
     I386,
     Arm64,

@@ -35,21 +35,21 @@ output header {{
     /**
      * Base class for integer operations.
      */
-    class Trap : public MipsStaticInst
+    class Trap : public La32rStaticInst
     {
       protected:
-        using MipsStaticInst::MipsStaticInst;
+        using La32rStaticInst::La32rStaticInst;
 
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
     };
-    class TrapImm : public MipsStaticInst
+    class TrapImm : public La32rStaticInst
     {
       protected:
         int16_t imm;
 
         TrapImm(const char *mnem, MachInst _machInst, OpClass __opClass) :
-            MipsStaticInst(mnem, _machInst, __opClass), imm(INTIMM)
+            La32rStaticInst(mnem, _machInst, __opClass), imm(INTIMM)
         {}
 
         std::string generateDisassembly(
@@ -89,7 +89,7 @@ def format Trap(code, *flags) {{
     code += 'if (cond) {\n'
     code += 'fault = std::make_shared<TrapFault>();\n};'
 
-    iop = InstObjParams(name, Name, 'MipsStaticInst', code, flags)
+    iop = InstObjParams(name, Name, 'La32rStaticInst', code, flags)
     header_output = BasicDeclare.subst(iop)
     decoder_output = BasicConstructor.subst(iop)
     decode_block = BasicDecode.subst(iop)
@@ -99,7 +99,7 @@ def format TrapImm(code, *flags) {{
     code ='bool cond;\n' + code
     code += 'if (cond) {\n'
     code += 'fault = std::make_shared<TrapFault>();\n};'
-    iop = InstObjParams(name, Name, 'MipsStaticInst', code, flags)
+    iop = InstObjParams(name, Name, 'La32rStaticInst', code, flags)
     header_output = BasicDeclare.subst(iop)
     decoder_output = BasicConstructor.subst(iop)
     decode_block = BasicDecode.subst(iop)

@@ -26,8 +26,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_LINUX_ALIGNED_HH__
-#define __ARCH_MIPS_LINUX_ALIGNED_HH__
+#ifndef __ARCH_LA32R_LINUX_ALIGNED_HH__
+#define __ARCH_LA32R_LINUX_ALIGNED_HH__
 
 #include <cstdint>
 
@@ -43,4 +43,4 @@ typedef GEM5_ALIGNED(8) Addr Addr_a;
 
 } // namespace gem5
 
-#endif /* __ARCH_MIPS_LINUX_ALIGNED_HH__ */
+#endif /* __ARCH_LA32R_LINUX_ALIGNED_HH__ */

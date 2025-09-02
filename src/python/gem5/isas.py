@@ -53,6 +53,7 @@ class ISA(Enum):
     RISCV = "riscv"
     ARM = "arm"
     MIPS = "mips"
+    LA32R = "la32r"
     POWER = "power"
     SPARC = "sparc"
     NULL = "null"

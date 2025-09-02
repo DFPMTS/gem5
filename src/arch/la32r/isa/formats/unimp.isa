@@ -39,12 +39,12 @@ output header {{
      * 'Unknown' class is used for unrecognized/illegal instructions.
      * This is a leaf class.
      */
-    class FailUnimplemented : public MipsStaticInst
+    class FailUnimplemented : public La32rStaticInst
     {
       public:
         /// Constructor
         FailUnimplemented(const char *_mnemonic, MachInst _machInst)
-            : MipsStaticInst(_mnemonic, _machInst, No_OpClass)
+            : La32rStaticInst(_mnemonic, _machInst, No_OpClass)
         {
             // don't call execute() (which panics) if we're on a
             // speculative path
@@ -57,12 +57,12 @@ output header {{
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
     };
-    class CP0Unimplemented : public MipsStaticInst
+    class CP0Unimplemented : public La32rStaticInst
     {
       public:
         /// Constructor
         CP0Unimplemented(const char *_mnemonic, MachInst _machInst)
-            : MipsStaticInst(_mnemonic, _machInst, No_OpClass)
+            : La32rStaticInst(_mnemonic, _machInst, No_OpClass)
         {
             // don't call execute() (which panics) if we're on a
             // speculative path
@@ -74,12 +74,12 @@ output header {{
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
     };
-    class CP1Unimplemented : public MipsStaticInst
+    class CP1Unimplemented : public La32rStaticInst
     {
       public:
         /// Constructor
         CP1Unimplemented(const char *_mnemonic, MachInst _machInst)
-            : MipsStaticInst(_mnemonic, _machInst, No_OpClass)
+            : La32rStaticInst(_mnemonic, _machInst, No_OpClass)
         {
             // don't call execute() (which panics) if we're on a
             // speculative path
@@ -91,12 +91,12 @@ output header {{
         std::string generateDisassembly(
                 Addr pc, const loader::SymbolTable *symtab) const override;
     };
-    class CP2Unimplemented : public MipsStaticInst
+    class CP2Unimplemented : public La32rStaticInst
     {
       public:
         /// Constructor
         CP2Unimplemented(const char *_mnemonic, MachInst _machInst)
-            : MipsStaticInst(_mnemonic, _machInst, No_OpClass)
+            : La32rStaticInst(_mnemonic, _machInst, No_OpClass)
         {
             // don't call execute() (which panics) if we're on a
             // speculative path
@@ -118,7 +118,7 @@ output header {{
      * probably make the 'warned' flag a static member of the derived
      * class.
      */
-    class WarnUnimplemented : public MipsStaticInst
+    class WarnUnimplemented : public La32rStaticInst
     {
       private:
         /// Have we warned on this instruction yet?
@@ -127,7 +127,7 @@ output header {{
       public:
         /// Constructor
         WarnUnimplemented(const char *_mnemonic, MachInst _machInst)
-            : MipsStaticInst(_mnemonic, _machInst, No_OpClass), warned(false)
+            : La32rStaticInst(_mnemonic, _machInst, No_OpClass), warned(false)
         {
             // don't call execute() (which panics) if we're on a
             // speculative path

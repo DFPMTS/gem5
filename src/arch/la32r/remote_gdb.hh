@@ -28,8 +28,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef __ARCH_MIPS_REMOTE_GDB_HH__
-#define __ARCH_MIPS_REMOTE_GDB_HH__
+#ifndef __ARCH_LA32R_REMOTE_GDB_HH__
+#define __ARCH_LA32R_REMOTE_GDB_HH__
 
 #include "base/bitfield.hh"
 #include "base/remote_gdb.hh"
@@ -40,7 +40,7 @@ namespace gem5
 class System;
 class ThreadContext;
 
-namespace MipsISA
+namespace La32rISA
 {
 
 class RemoteGDB : public BaseRemoteGDB
@@ -48,7 +48,7 @@ class RemoteGDB : public BaseRemoteGDB
   protected:
     bool acc(Addr addr, size_t len);
 
-    class MipsGdbRegCache : public BaseGdbRegCache
+    class La32rGdbRegCache : public BaseGdbRegCache
     {
       using BaseGdbRegCache::BaseGdbRegCache;
       private:
@@ -73,11 +73,11 @@ class RemoteGDB : public BaseRemoteGDB
         const std::string
         name() const
         {
-            return gdb->name() + ".MipsGdbRegCache";
+            return gdb->name() + ".La32rGdbRegCache";
         }
     };
 
-    MipsGdbRegCache regCache;
+    La32rGdbRegCache regCache;
 
   public:
     RemoteGDB(System *_system, ListenSocketConfig _listen_config);
@@ -90,7 +90,7 @@ class RemoteGDB : public BaseRemoteGDB
     bool getXferFeaturesRead(const std::string &annex, std::string &output);
 };
 
-} // namespace MipsISA
+} // namespace La32rISA
 } // namespace gem5
 
-#endif /* __ARCH_MIPS_REMOTE_GDB_H__ */
+#endif /* __ARCH_LA32R_REMOTE_GDB_H__ */

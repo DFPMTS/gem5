@@ -37,12 +37,12 @@ output header {{
      * These cause simulator termination if they are executed in a
      * non-speculative mode.  This is a leaf class.
      */
-    class Unknown : public MipsStaticInst
+    class Unknown : public La32rStaticInst
     {
       public:
         /// Constructor
         Unknown(MachInst _machInst)
-            : MipsStaticInst("unknown", _machInst, No_OpClass)
+            : La32rStaticInst("unknown", _machInst, No_OpClass)
         {
             // don't call execute() (which panics) if we're on a
             // speculative path
