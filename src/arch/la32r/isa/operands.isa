@@ -62,6 +62,8 @@ def operands {{
     #Operands used for Link Insts
     'R31': IntReg('uw', '31', 'IsInteger', 4),
 
+    'Ra' : IntReg('uw', '1', 'IsInteger', 4),
+
     #Special Integer Reg operands
     'LO0':  IntReg('uw', 'int_reg::Lo', 'IsInteger', 6),
     'HI0':  IntReg('uw', 'int_reg::Hi', 'IsInteger', 7),
@@ -160,5 +162,4 @@ def operands {{
     #Program Counter Operands
     'PC': PCStateOp('uw', 'pc', (None, None, 'IsControl'), 4),
     'NPC': PCStateOp('uw', 'npc', (None, None, 'IsControl'), 4),
-    'NNPC': PCStateOp('uw', 'nnpc', (None, None, 'IsControl'), 4)
 }};

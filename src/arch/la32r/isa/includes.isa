@@ -97,6 +97,7 @@ output exec {{
 #include "sim/full_system.hh"
 #include "sim/sim_events.hh"
 #include "sim/sim_exit.hh"
+#include "sim/pseudo_inst.hh"
 
 namespace gem5::La32rISAInst
 {

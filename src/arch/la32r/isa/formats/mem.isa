@@ -42,11 +42,12 @@ output header {{
         Request::Flags memAccessFlags;
 
         /// Displacement for EA calculation (signed).
-        int32_t disp;
+        int32_t si12;
+        int32_t si14;
 
         Memory(const char *mnem, MachInst _machInst, OpClass __opClass)
             : La32rStaticInst(mnem, _machInst, __opClass),
-              disp(sext<16>(OFFSET))
+              si12(sext<12>(SI12)), si14(sext<14>(SI14))
         {
         }
 
@@ -75,7 +76,7 @@ output decoder {{
             Addr pc, const loader::SymbolTable *symtab) const
     {
         return csprintf("%-10s %c%d, %d(r%d)", mnemonic,
-                        flags[IsFloating] ? 'f' : 'r', RT, disp, RS);
+                        flags[IsFloating] ? 'f' : 'r', RT, si12, RS);
     }
 
     std::string
@@ -443,7 +444,7 @@ def template MiscCompleteAcc {{
     }
 }};
 
-def format LoadMemory(memacc_code, ea_code = {{ EA = Rs + disp; }},
+def format LoadMemory(memacc_code, ea_code = {{ EA = Rj + si12; }},
                      mem_flags = [], inst_flags = []) {{
     (header_output, decoder_output, decode_block, exec_output) = \
         LoadStoreBase(name, Name, ea_code, memacc_code, mem_flags, inst_flags,
@@ -452,7 +453,7 @@ def format LoadMemory(memacc_code, ea_code = {{ EA = Rs + disp; }},
 }};
 
 
-def format StoreMemory(memacc_code, ea_code = {{ EA = Rs + disp; }},
+def format StoreMemory(memacc_code, ea_code = {{ EA = Rj + si12; }},
                      mem_flags = [], inst_flags = []) {{
     (header_output, decoder_output, decode_block, exec_output) = \
         LoadStoreBase(name, Name, ea_code, memacc_code, mem_flags, inst_flags,

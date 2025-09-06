@@ -65,7 +65,7 @@ BareMetal::initState()
     for (auto *tc: system->threads) {
         tc->getIsaPtr()->resetThread();
         tc->activate();
-        tc->pcState(0x80100000);
+        tc->pcState(0x1C000000);
     }
 }
 

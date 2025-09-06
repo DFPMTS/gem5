@@ -36,32 +36,122 @@
 // A-2 (document available @ http://www.mips.com)
 //
 decode LA32R_3R_OPCODE {
-    format IntOp {
-        0b00000000000100000: add    ({{ Rd = Rj + Rk; }});
-        0b00000000000100010: sub    ({{ Rd = Rj - Rk; }});
-        0b00000000000100100: slt    ({{ Rd = (int)(Rj) < (int)(Rk) ? 1 : 0; }});
-        0b00000000000100101: sltu   ({{ Rd = Rj < Rk ? 1 : 0; }});
-        0b00000000000101000: nor    ({{ Rd = ~(Rj | Rk); }});
-        0b00000000000101001: and    ({{ Rd = Rj & Rk; }});
-        0b00000000000101010: or     ({{ Rd = Rj | Rk; }});
-        0b00000000000101011: xor    ({{ Rd = Rj ^ Rk; }});
-        0b00000000000101110: sll_w  ({{ Rd = Rj << Rk; }});
-        0b00000000000101111: srl_w  ({{ Rd = Rj >> Rk; }});
-        0b00000000000110000: sra_w  ({{ Rd = (int)(Rj) >> Rk; }});
-        0b00000000000111000: mul_w  ({{ Rd = (int)Rj * (int)Rk; }});
-        0b00000000000111001: mulh_w ({{ Rd = ((int64_t)(Rj) * (int64_t)(Rk)) >> 32; }});
-        0b00000000000111010: mulh_wu({{ Rd = ((uint64_t)(Rj) * (uint64_t)(Rk)) >> 32; }});
-        0b00000000001000000: div_w  ({{ Rd = div_w(Rj, Rk); }});
-        0b00000000001000001: mod_w  ({{ Rd = mod_w(Rj, Rk); }});
-        0b00000000001000010: div_wu ({{ Rd = div_wu(Rj, Rk); }});
-        0b00000000001000011: mod_wu ({{ Rd = mod_wu(Rj, Rk); }});
-        0b00000000001010100: break  ({{  }});
-        0b00000000001010110: syscall({{  }});
+  format IntOp {
+    0b00000000000100000:  add    ({{ Rd = Rj + Rk; }});
+    0b00000000000100010:  sub    ({{ Rd = Rj - Rk; }});
+    0b00000000000100100:  slt    ({{ Rd = (int)(Rj) < (int)(Rk) ? 1 : 0; }});
+    0b00000000000100101:  sltu   ({{ Rd = Rj < Rk ? 1 : 0; }});
+    0b00000000000101000:  nor    ({{ Rd = ~(Rj | Rk); }});
+    0b00000000000101001:  and    ({{ Rd = Rj & Rk; }});
+    0b00000000000101010:  or     ({{ Rd = Rj | Rk; }});
+    0b00000000000101011:  xor    ({{ Rd = Rj ^ Rk; }});
+    0b00000000000101110:  sll_w  ({{ Rd = Rj << Rk; }});
+    0b00000000000101111:  srl_w  ({{ Rd = Rj >> Rk; }});
+    0b00000000000110000:  sra_w  ({{ Rd = (int)(Rj) >> Rk; }});
+    0b00000000000111000:  mul_w  ({{ Rd = (int)Rj * (int)Rk; }});
+    0b00000000000111001:  mulh_w ({{ Rd = ((int64_t)(Rj) * (int64_t)(Rk)) >> 32; }});
+    0b00000000000111010:  mulh_wu({{ Rd = ((uint64_t)(Rj) * (uint64_t)(Rk)) >> 32; }});
+    0b00000000001000000:  div_w  ({{ Rd = div_w(Rj, Rk); }});
+    0b00000000001000001:  mod_w  ({{ Rd = mod_w(Rj, Rk); }});
+    0b00000000001000010:  div_wu ({{ Rd = div_wu(Rj, Rk); }});
+    0b00000000001000011:  mod_wu ({{ Rd = mod_wu(Rj, Rk); }});
+  }
+  format BasicOp {
+    0b00000000001010100:  break  ({{ pseudo_inst::m5exit(xc->tcBase(), 0); }});
+    0b00000000001010110:  syscall({{  }});
+    0b00111000011100100:  dbar   ({{  }});
+    0b00111000011100101:  ibar   ({{  }});
+  }
+  format IntImmOp {
+    0b00000000010000001:  slli_w ({{ Rd = Rj << ui5; }});
+    0b00000000010001001:  srli_w ({{ Rd = Rj >> ui5; }});
+    0b00000000010010001:  srai_w ({{ Rd = (int)(Rj) >> ui5; }});
+  }
+    default: decode LA32R_2R_I12_OPCODE {
+      format IntImmOp {
+        0b0000001000:     slti  ({{ Rd = (int)(Rj) < (int)(si12); }});
+        0b0000001001:     sltui ({{ Rd = Rj < si12; }});
+        0b0000001010:     addi_w({{ Rd = Rj + si12; }});
+        0b0000001101:     andi  ({{ Rd = Rj & si12; }});
+        0b0000001110:     ori   ({{ Rd = Rj | si12; }});
+        0b0000001111:     xori  ({{ Rd = Rj ^ si12; }});
+      }
+      format LoadMemory {
+        0b0010100000:     ld_b  ({{ Rd = Mem_sb; }});
+        0b0010100001:     ld_h  ({{ Rd = Mem_sh; }});
+        0b0010100010:     ld_w  ({{ Rd = Mem_sw; }});
+        0b0010101000:     ld_bu ({{ Rd = Mem_ub; }});
+        0b0010101001:     ld_hu ({{ Rd = Mem_uh; }});
+      }
+      format StoreMemory {
+        0b0010100100:     st_b ({{ Mem_ub = Rd; }});
+        0b0010100101:     st_h ({{ Mem_uh = Rd; }});
+        0b0010100110:     st_w ({{ Mem_uw = Rd; }});
+      }
+      format IntImmOp{
+        0b0000011000:    cacop ({{  }});
+        0b0010101011:    preld ({{  }});
+      }
+        default: decode LA32R_2R_I14_OPCODE {
+          format IntImmOp {
+            0b00000100:  csrop ({{  }});
+            0b00100000:  ll_w  ({{  }});
+            0b00100001:  sc_w  ({{  }});
+          }
+            default: decode LA32R_1R_I20_OPCODE {
+              format IntImmOp {
+                0b0001010:  lu12i_w  ({{ Rd = si20 << 12; }});
+                0b0001110:  pcaddu12i({{ Rd = PC + (si20 << 12); }});
+              }
+              default: decode LA32R_I26_OPCODE {
+                format Jump {
+                  0b010011: jirl  ({{
+                    Rd = NPC;
+                    NPC = Rj + offs16;
+                  }});
+                  0b010100: b     ({{
+                    NPC = PC + offs26;
+                  }});
+                  0b010101: bl    ({{
+                    Ra = NPC;
+                    NPC = PC + offs26;
+                  }});
+                }
+                format Branch {
+                  0b010110: beq   ({{
+                    if (Rj == Rk) {
+                      NPC = PC + offs16;
+                    }
+                  }});
+                  0b010111: bne   ({{
+                    if (Rj != Rk) {
+                      NPC = PC + offs16;
+                    }
+                  }});
+                  0b011000: blt   ({{
+                    if (Rj_sw < Rk_sw) {
+                      NPC = PC + offs16;
+                    }
+                  }});
+                  0b011001: bge   ({{
+                    if (Rj_sw >= Rk_sw) {
+                      NPC = PC + offs16;
+                    }
+                  }});
+                  0b011010: bltu  ({{
+                    if(Rj < Rk) {
+                      NPC = PC + offs16;
+                    }
+                  }});
+                  0b011011: bgeu  ({{
+                    if(Rj >= Rk) {
+                      NPC = PC + offs16;
+                    }
+                  }});
+                }
+                default: Unknown::unknown();
+              }
+            }
+        }
     }
-    format IntImmOp {
-        0b00000000010000001: slli_w ({{ Rd = Rj << ui5; }});
-        0b00000000010001001: srli_w ({{ Rd = Rj >> ui5; }});
-        0b00000000010010001: srai_w ({{ Rd = (int)(Rj) >> ui5; }});
-    }
-    default: Unknown::unknown();
 }
